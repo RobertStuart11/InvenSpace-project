@@ -56,9 +56,30 @@
         </div>
     @endif
 
-    <div class="flex items-center justify-end gap-2">
+       <div class="flex items-center justify-end gap-2">
         <a href="{{ route('preview.loans') }}" class="px-4 py-2 rounded-lg border border-slate-200 text-sm font-medium text-slate-700 hover:bg-slate-50">Kembali</a>
-        <button type="button" class="px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700">Setujui</button>
+
+        {{-- Jika status masih diajukan, tampilkan tombol Setujui/Tolak (Hanya untuk Admin/Guru) --}}
+        @if($loan->status === 'diajukan' && in_array(auth()->user()->role->nama_role, ['admin', 'guru']))
+            <form method="POST" action="{{ route('preview.loans.status', $loan->id_peminjaman) }}">
+                @csrf @method('PATCH')
+                <input type="hidden" name="action" value="tolak">
+                <button type="submit" class="px-4 py-2 rounded-lg border border-rose-200 text-rose-700 text-sm font-medium hover:bg-rose-50">Tolak</button>
+            </form>
+            <form method="POST" action="{{ route('preview.loans.status', $loan->id_peminjaman) }}">
+                @csrf @method('PATCH')
+                <input type="hidden" name="action" value="setujui">
+                <button type="submit" class="px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700">Setujui</button>
+            </form>
+        @endif
+
+        {{-- Jika status disetujui, tampilkan tombol Pengembalian (Bisa untuk Admin/Guru) --}}
+        @if($loan->status === 'disetujui' && in_array(auth()->user()->role->nama_role, ['admin', 'guru']))
+            <form method="POST" action="{{ route('preview.loans.return', $loan->id_peminjaman) }}">
+                @csrf @method('PATCH')
+                <button type="submit" class="px-4 py-2 rounded-lg bg-emerald-600 text-white text-sm font-medium hover:bg-emerald-700">Konfirmasi Pengembalian</button>
+            </form>
+        @endif
     </div>
 </div>
 @endsection

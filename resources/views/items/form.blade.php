@@ -5,39 +5,40 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
                 <label class="text-xs font-medium text-slate-600">Kode Barang</label>
-                <input value="{{ $item->code ?? '' }}" class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-200 text-sm focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 outline-none" placeholder="INV-XXX">
+                <input name="kode_barang" value="{{ old('kode_barang', $item->kode_barang ?? '') }}" required class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-200 text-sm focus:ring-2 focus:ring-indigo-500/30 outline-none" placeholder="INV-XXX">
             </div>
             <div>
                 <label class="text-xs font-medium text-slate-600">Kategori</label>
-                <select class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-200 text-sm bg-white">
+                <select name="kategori" class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-200 text-sm bg-white focus:ring-2 focus:ring-indigo-500/30 outline-none">
                     @foreach($categories as $c)
-                        <option @selected(($item->category ?? '') === $c)>{{ $c }}</option>
+                        <option value="{{ $c }}" @selected(old('kategori', $item->kategori ?? '') === $c)>{{ $c }}</option>
                     @endforeach
                 </select>
             </div>
         </div>
         <div>
             <label class="text-xs font-medium text-slate-600">Nama Barang</label>
-            <input value="{{ $item->name ?? '' }}" class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-200 text-sm" placeholder="Contoh: Proyektor Epson X500">
+            <input name="nama_barang" value="{{ old('nama_barang', $item->nama_barang ?? '') }}" required class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-200 text-sm focus:ring-2 focus:ring-indigo-500/30 outline-none" placeholder="Contoh: Proyektor Epson X500">
         </div>
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
             <div>
                 <label class="text-xs font-medium text-slate-600">Stok</label>
-                <input type="number" min="0" value="{{ $item->stock ?? 0 }}" class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-200 text-sm">
+                <input type="number" name="stok_total" min="0" value="{{ old('stok_total', $item->stok_total ?? 0) }}" required class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-200 text-sm focus:ring-2 focus:ring-indigo-500/30 outline-none">
             </div>
             <div>
                 <label class="text-xs font-medium text-slate-600">Stok Min.</label>
-                <input type="number" min="0" value="{{ $item->min_stock ?? 0 }}" class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-200 text-sm">
+                <input type="number" name="stok_minimum" min="0" value="{{ old('stok_minimum', $item->stok_minimum ?? 0) }}" required class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-200 text-sm focus:ring-2 focus:ring-indigo-500/30 outline-none">
             </div>
             <div>
                 <label class="text-xs font-medium text-slate-600">Satuan</label>
-                <input value="{{ $item->unit ?? 'unit' }}" class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-200 text-sm">
+                <input name="satuan" value="{{ old('satuan', $item->satuan ?? 'unit') }}" required class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-200 text-sm focus:ring-2 focus:ring-indigo-500/30 outline-none">
             </div>
             <div>
                 <label class="text-xs font-medium text-slate-600">Kondisi</label>
-                <select class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-200 text-sm bg-white">
-                    <option value="baik" @selected(($item->condition ?? 'baik') === 'baik')>Baik</option>
-                    <option value="rusak" @selected(($item->condition ?? '') === 'rusak')>Rusak</option>
+                <select name="kondisi" class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-200 text-sm bg-white focus:ring-2 focus:ring-indigo-500/30 outline-none">
+                    <option value="baik" @selected(old('kondisi', $item->kondisi ?? 'baik') === 'baik')>Baik</option>
+                    <option value="rusak" @selected(old('kondisi', $item->kondisi ?? '') === 'rusak')>Rusak</option>
+                    <option value="hilang" @selected(old('kondisi', $item->kondisi ?? '') === 'hilang')>Hilang</option>
                 </select>
             </div>
         </div>

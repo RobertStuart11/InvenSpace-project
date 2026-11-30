@@ -4,9 +4,9 @@
 @section('subtitle', 'Kelola akun admin, guru, dan siswa')
 
 @section('actions')
-    <button class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700">
+    <a href="{{ route('preview.users.create') }}" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700">
         <x-icon name="plus" class="w-4 h-4" /> Tambah Pengguna
-    </button>
+    </a>
 @endsection
 
 @section('content')
@@ -37,7 +37,7 @@
                         </div>
                     </td>
                     <td class="px-5 py-3 font-mono text-xs text-slate-600">{{ $u->username }}</td>
-                    <td class="px-5 py-3"><x-badge :status="$u->role" /></td>
+                    <td class="px-5 py-3"><x-badge :status="$u->role->nama_role" /></td>
                     <td class="px-5 py-3 text-slate-600">{{ $u->kelas ?? $u->nip ?? '—' }}</td>
                     <td class="px-5 py-3">
                         @if($u->status === 'active')
