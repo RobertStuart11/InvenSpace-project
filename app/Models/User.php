@@ -6,6 +6,7 @@ namespace App\Models;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
+use Illuminate\Database\Eloquent\Casts\Attribute; // <-- TAMBAHAN IMPORT
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -32,6 +33,23 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    // ==========================================
+    // ACCESSORS (Untuk View Users & Sidebar)
+    // ==========================================
+    protected function initial(): Attribute
+    {
+        return Attribute::make(get: fn() => strtoupper(substr($this->nama, 0, 1)));
+    }
+
+    protected function roleName(): Attribute
+    {
+        return Attribute::make(get: fn() => $this->role?->nama_role ?? '-');
+    }
+
+    // ==========================================
+    // RELASI
+    // ==========================================
 
     /**
      * The role this user belongs to.

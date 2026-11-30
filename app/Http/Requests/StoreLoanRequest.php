@@ -11,15 +11,24 @@ class StoreLoanRequest extends FormRequest
         return true;
     }
 
+    /**
+     * Form saat ini mengirim items[id_barang]=jumlah dan tanggal_ajuan (sebagai tanggal mulai).
+     * Nama baru juga diterima: jumlah[id_barang] dan tanggal_pinjam.
+     */
     protected function prepareForValidation(): void
     {
-        $items = collect($this->input('jumlah', []))
-            ->filter(fn ($qty) => (int) $qty > 0)
+        $jumlah = $this->input('jumlah', $this->input('items', []));
+
+        $items = collect(is_array($jumlah) ? $jumlah : [])
+            ->filter(fn ($qty) => is_numeric($qty) && (int) $qty > 0)
             ->map(fn ($qty, $id) => ['id_barang' => (int) $id, 'jumlah_pinjam' => (int) $qty])
             ->values()
             ->all();
 
-        $this->merge(['items' => $items]);
+        $this->merge([
+            'items' => $items,
+            'tanggal_pinjam' => $this->input('tanggal_pinjam', $this->input('tanggal_ajuan')),
+        ]);
     }
 
     /**
@@ -45,8 +54,8 @@ class StoreLoanRequest extends FormRequest
         return [
             'items.required' => 'Pilih minimal satu barang.',
             'items.min' => 'Pilih minimal satu barang.',
-            'tanggal_pinjam.after_or_equal' => 'Tanggal pinjam tidak boleh sebelum hari ini.',
-            'tanggal_kembali_rencana.after_or_equal' => 'Tanggal kembali tidak boleh sebelum tanggal pinjam.',
+            'tanggal_pinjam.after_or_equal' => 'Tanggal mulai tidak boleh sebelum hari ini.',
+            'tanggal_kembali_rencana.after_or_equal' => 'Tanggal selesai tidak boleh sebelum tanggal mulai.',
         ];
     }
 }

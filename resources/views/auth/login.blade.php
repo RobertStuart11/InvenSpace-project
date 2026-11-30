@@ -20,7 +20,7 @@
 
         {{-- Logo --}}
        <div class="relative z-10 flex items-center gap-3 -ml-4">
-            <img src="{{ asset('images/logo.png.png') }}" alt="InvenSpace Logo" class="h-20 w-auto object-contain drop-shadow-sm">
+            <img src="{{ asset('images/logoauth.png') }}" alt="InvenSpace Logo" class="h-20 w-auto object-contain drop-shadow-sm">
         </div>
 
         {{-- Konten Tengah --}}
@@ -312,49 +312,41 @@
                 </button>
             </div>
 
-            {{-- Form --}}
-            <form class="space-y-4" onsubmit="event.preventDefault();">
+
+                        {{-- Form --}}
+
+            <form method="POST" action="{{ route('login') }}" class="space-y-4">
+                @csrf
+
+                {{-- Menampilkan pesan error jika login gagal --}}
+                @if ($errors->any())
+                    <div class="mb-4 text-sm text-red-600 bg-red-50 p-3 rounded-lg border border-red-200">
+                        {{ $errors->first() }}
+                    </div>
+                @endif
+
                 <div>
-                    <label class="text-[13px] font-medium text-slate-700">Email<span class="text-rose-500">*</span></label>
-                    <input type="email" value="admin@inventaris.com" class="mt-1.5 w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-[#2563EB]/20 focus:border-[#2563EB] outline-none transition-all placeholder:text-slate-400" placeholder="admin@inventaris.com">
+                    <label class="text-[13px] font-medium text-slate-700">Username<span class="text-rose-500">*</span></label>
+                    <input type="text" name="username" value="{{ old('username') }}" class="mt-1.5 w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-[#2563EB]/20 focus:border-[#2563EB] outline-none transition-all placeholder:text-slate-400" placeholder="Masukkan username" required autofocus>
                 </div>
                 <div>
                     <label class="text-[13px] font-medium text-slate-700">Kata sandi<span class="text-rose-500">*</span></label>
-                    <input type="password" value="password" class="mt-1.5 w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-[#2563EB]/20 focus:border-[#2563EB] outline-none transition-all placeholder:text-slate-400" placeholder="••••••••">
+                    <input type="password" name="password" class="mt-1.5 w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-[#2563EB]/20 focus:border-[#2563EB] outline-none transition-all placeholder:text-slate-400" placeholder="••••••••" required>
                 </div>
 
                 <div class="flex items-center justify-between text-[13px] py-1">
                     <label class="flex items-center gap-2 cursor-pointer">
-                        <input type="checkbox" checked class="w-4 h-4 rounded border-slate-300 text-[#2563EB] focus:ring-[#2563EB] cursor-pointer">
+                        <input type="checkbox" name="remember" class="w-4 h-4 rounded border-slate-300 text-[#2563EB] focus:ring-[#2563EB] cursor-pointer">
                         <span class="text-slate-600">Ingat saya</span>
                     </label>
                     <a href="#" class="text-[#2563EB] font-medium hover:underline">Lupa kata sandi?</a>
                 </div>
 
-                <button type="button" class="w-full py-3.5 rounded-xl bg-[#2563EB] text-white text-sm font-semibold hover:bg-blue-700 transition-colors flex items-center justify-center gap-2 shadow-lg shadow-blue-500/25 mt-2">
+                <button type="submit" class="w-full py-3.5 rounded-xl bg-[#2563EB] text-white text-sm font-semibold hover:bg-blue-700 transition-colors flex items-center justify-center gap-2 shadow-lg shadow-blue-500/25 mt-2">
                     <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15M12 9l-3 3m0 0l3 3m-3-3h12.75" /></svg>
                     Masuk ke halaman
                 </button>
             </form>
-
-            <div class="my-6 flex items-center gap-4">
-                <div class="flex-1 h-px bg-slate-100"></div>
-                <span class="text-[11px] font-medium text-slate-400 uppercase tracking-wider">atau masuk dengan</span>
-                <div class="flex-1 h-px bg-slate-100"></div>
-            </div>
-
-            {{-- Tombol Google (Microsoft dihilangkan sesuai request) --}}
-            <div>
-                <button type="button" class="w-full py-2.5 rounded-xl border border-slate-200 flex items-center justify-center gap-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50 transition-colors">
-                    <svg class="w-5 h-5" viewBox="0 0 24 24">
-                        <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
-                        <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
-                        <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
-                        <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
-                    </svg>
-                    Google
-                </button>
-            </div>
 
             <p class="text-center text-[13px] text-slate-500 mt-8">
                 Belum punya akun? <a href="#" class="text-[#2563EB] font-medium hover:underline">Daftar sekarang</a>

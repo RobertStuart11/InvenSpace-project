@@ -52,8 +52,7 @@
                         </td>
                         <td class="px-5 py-3"><x-badge :status="$loan->status" /></td>
                         <td class="px-5 py-3 text-right">
-                            <a href="{{ route('preview.loans.show', $loan->id) }}" class="text-xs font-medium text-indigo-600 hover:text-indigo-700">Detail</a>
-                        </td>
+                        <a href="{{ route('preview.loans.show', $loan->id_peminjaman) }}" class="text-xs font-medium text-indigo-600 hover:text-indigo-700">Detail</a>                        </td>
                     </tr>
                 @endforeach
             </tbody>
