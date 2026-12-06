@@ -12,8 +12,7 @@ class StoreLoanRequest extends FormRequest
     }
 
     /**
-     * Form saat ini mengirim items[id_barang]=jumlah dan tanggal_ajuan (sebagai tanggal mulai).
-     * Nama baru juga diterima: jumlah[id_barang] dan tanggal_pinjam.
+     * Accept quantity maps from the existing form and normalized item rows from API clients.
      */
     protected function prepareForValidation(): void
     {

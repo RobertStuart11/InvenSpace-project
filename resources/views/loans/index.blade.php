@@ -4,10 +4,12 @@
 @section('subtitle', 'Kelola pengajuan peminjaman barang')
 
 @section('actions')
-    <a href="{{ route('preview.loans.create') }}"
-       class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700">
-        <x-icon name="plus" class="w-4 h-4" /> Ajukan Peminjaman
-    </a>
+    @if(auth()->user()->isSiswa())
+        <a href="{{ route('preview.loans.create') }}"
+           class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700">
+            <x-icon name="plus" class="w-4 h-4" /> Ajukan Peminjaman
+        </a>
+    @endif
 @endsection
 
 @section('content')

@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable(['id_siswa', 'id_peminjaman', 'judul', 'isi', 'prioritas'])]
+#[Fillable(['id_siswa', 'id_peminjaman', 'id_barang', 'judul', 'isi', 'prioritas'])]
 class Complaint extends Model
 {
     use HasFactory;
@@ -26,5 +26,6 @@ class Complaint extends Model
 
     public function siswa(): BelongsTo { return $this->belongsTo(User::class, 'id_siswa', 'id_user'); }
     public function loan(): BelongsTo { return $this->belongsTo(Loan::class, 'id_peminjaman', 'id_peminjaman'); }
+    public function item(): BelongsTo { return $this->belongsTo(Item::class, 'id_barang', 'id_barang'); }
     public function penanggap(): BelongsTo { return $this->belongsTo(User::class, 'id_penanggap', 'id_user'); }
 }

@@ -124,7 +124,7 @@
 
             {{-- Header Modal --}}
             <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
-                <h3 class="text-lg font-bold text-slate-900">Selesaikan Pembayaran</h3>
+                <h3 class="text-lg font-bold text-slate-900">Konsultasi Pembayaran</h3>
                 <button id="closePaymentModal" class="p-1.5 text-slate-400 hover:text-slate-700 bg-white hover:bg-slate-100 rounded-full border border-slate-200 transition-colors">
                     <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
                 </button>
@@ -158,43 +158,35 @@
                     </div>
                 </div>
 
-                {{-- Metode Pembayaran --}}
+                {{-- Konsultasi WhatsApp --}}
                 <div class="mb-6">
-                    <h4 class="text-xs font-bold text-slate-700 mb-3 uppercase tracking-wider">Pilih Metode Pembayaran</h4>
-                    <div class="space-y-2">
-                        <label class="flex items-center justify-between p-3 border border-slate-200 rounded-xl cursor-pointer hover:border-indigo-600 transition-colors has-[:checked]:border-indigo-600 has-[:checked]:bg-indigo-50/30">
-                            <div class="flex items-center gap-3">
-                                <input type="radio" name="payment_method" class="w-4 h-4 text-indigo-600 focus:ring-indigo-500 border-slate-300" checked>
-                                <div>
-                                    <div class="text-sm font-medium text-slate-800">Transfer Virtual Account</div>
-                                </div>
-                            </div>
-                            <div class="font-bold text-xs text-blue-600 italic">VA</div>
-                        </label>
-                        <label class="flex items-center justify-between p-3 border border-slate-200 rounded-xl cursor-pointer hover:border-indigo-600 transition-colors has-[:checked]:border-indigo-600 has-[:checked]:bg-indigo-50/30">
-                            <div class="flex items-center gap-3">
-                                <input type="radio" name="payment_method" class="w-4 h-4 text-indigo-600 focus:ring-indigo-500 border-slate-300">
-                                <div>
-                                    <div class="text-sm font-medium text-slate-800">E-Wallet</div>
-                                </div>
-                            </div>
-                            <div class="font-bold text-xs text-rose-500 italic">e-Wallet</div>
-                        </label>
-                        <label class="flex items-center justify-between p-3 border border-slate-200 rounded-xl cursor-pointer hover:border-indigo-600 transition-colors has-[:checked]:border-indigo-600 has-[:checked]:bg-indigo-50/30">
-                            <div class="flex items-center gap-3">
-                                <input type="radio" name="payment_method" class="w-4 h-4 text-indigo-600 focus:ring-indigo-500 border-slate-300">
-                                <div>
-                                    <div class="text-sm font-medium text-slate-800">QRIS</div>
-                                </div>
-                            </div>
-                            <div class="font-bold text-xs text-slate-800 italic">QR</div>
-                        </label>
+                    <h4 class="text-xs font-bold text-slate-700 mb-3 uppercase tracking-wider">Hubungi melalui WhatsApp</h4>
+                    <div class="flex flex-col items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4 text-center sm:flex-row sm:text-left">
+                        <canvas
+                            id="whatsapp-payment-qr"
+                            data-phone="6285735806745"
+                            data-plan="Tahunan"
+                            data-total="60.150.000"
+                            width="144"
+                            height="144"
+                            role="img"
+                            aria-label="Kode QR untuk membuka chat WhatsApp"
+                        ></canvas>
+                        <div>
+                            <p class="text-sm font-semibold text-slate-800">Pindai untuk mulai chat</p>
+                            <p class="mt-1 text-xs text-slate-500">QR ini membuka percakapan WhatsApp, bukan QR pembayaran.</p>
+                            <p data-qr-fallback class="mt-2 hidden text-xs text-rose-600">QR gagal dibuat. Gunakan tombol WhatsApp.</p>
+                        </div>
                     </div>
                 </div>
 
-                <button type="button" class="w-full py-3.5 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 transition-colors shadow-lg shadow-indigo-500/30">
-                    Bayar Sekarang
-                </button>
+                <a
+                    data-whatsapp-payment-link
+                    href="https://wa.me/6285735806745?text={{ urlencode('Halo, saya ingin berkonsultasi mengenai paket InvenSpace.') }}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="flex w-full items-center justify-center rounded-xl bg-indigo-600 py-3.5 text-sm font-semibold text-white shadow-lg shadow-indigo-500/30 transition-colors hover:bg-indigo-700"
+                >Chat via WhatsApp</a>
             </div>
         </div>
     </div>
@@ -255,6 +247,9 @@
                     document.getElementById('modalOpsType').innerText = data.type;
                     document.getElementById('modalOpsPrice').innerText = `Rp${data.ops}`;
                     document.getElementById('modalTotal').innerText = `Rp${data.total}`;
+                    window.dispatchEvent(new CustomEvent('payment:plan-selected', {
+                        detail: { plan: data.type, total: data.total },
+                    }));
 
                     // Tutup promo, buka pembayaran
                     closePromo();
@@ -280,17 +275,33 @@
         });
     </script>
 
-        {{-- Footer Kiri --}}
-        <div class="relative z-10 text-xs text-blue-200 mt-12">
-            &copy; 2027 InvenSpace · Sistem Manajemen Barang
+        <div class="relative z-10 mt-8 flex items-end justify-between gap-4">
+            <p class="text-xs text-blue-200">&copy; {{ date('Y') }} InvenSpace · Sistem Manajemen Barang</p>
+            <div class="flex items-center gap-3 rounded-xl bg-white p-3 text-slate-700 shadow-lg">
+                <canvas
+                    id="login-access-qr"
+                    data-qr-value="{{ route('login') }}"
+                    width="112"
+                    height="112"
+                    role="img"
+                    aria-label="Kode QR untuk membuka halaman masuk InvenSpace"
+                ></canvas>
+                <div class="max-w-28">
+                    <p class="text-xs font-semibold">Akses lewat ponsel</p>
+                    <p class="mt-1 text-[11px] text-slate-500">Pindai kode QR untuk membuka halaman ini.</p>
+                    <p id="login-access-qr-fallback" class="mt-1 hidden text-[11px] text-rose-600">Kode QR gagal dibuat.</p>
+                </div>
+            </div>
         </div>
     </div>
 
     {{-- ================= PANEL KANAN (Form Login) ================= --}}
-    <div class="flex-1 flex items-center justify-center p-4 sm:p-8">
+    <div class="relative flex-1 flex items-center justify-center overflow-hidden p-4 sm:p-8">
+        <img src="{{ asset('images/image.png') }}" alt="" aria-hidden="true" class="absolute inset-0 h-full w-full object-cover object-center">
+        <div class="absolute inset-0 bg-slate-900/25"></div>
 
         {{-- Card Putih --}}
-        <div class="w-full max-w-[440px] bg-white rounded-[2rem] shadow-[0_8px_30px_rgb(0,0,0,0.04)] p-8 sm:p-10 border border-slate-100">
+        <div class="relative z-10 w-full max-w-[440px] rounded-[2rem] border border-white/60 bg-white/90 p-8 shadow-2xl backdrop-blur-md sm:p-10">
 
             {{-- Ikon User --}}
             <div class="w-12 h-12 rounded-full bg-blue-50 flex items-center justify-center mb-6">
@@ -302,14 +313,14 @@
 
             {{-- Tab Masuk / Daftar --}}
             <div class="bg-slate-50 p-1 rounded-xl flex mb-6">
-                <button type="button" class="flex-1 py-2.5 text-sm font-medium bg-white shadow-sm text-[#2563EB] rounded-lg flex items-center justify-center gap-2 border border-slate-200/50">
+                <a href="{{ route('login') }}" aria-current="page" class="flex-1 py-2.5 text-sm font-medium bg-white shadow-sm text-[#2563EB] rounded-lg flex items-center justify-center gap-2 border border-slate-200/50">
                     <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15M12 9l-3 3m0 0l3 3m-3-3h12.75" /></svg>
                     Masuk
-                </button>
-                <button type="button" class="flex-1 py-2.5 text-sm font-medium text-slate-500 hover:text-slate-700 flex items-center justify-center gap-2 transition-colors">
+                </a>
+                <a href="{{ route('register') }}" class="flex-1 py-2.5 text-sm font-medium text-slate-500 hover:text-slate-700 flex items-center justify-center gap-2 transition-colors">
                     <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4"><path stroke-linecap="round" stroke-linejoin="round" d="M18 7.5v3m0 0v3m0-3h3m-3 0h-3m-2.25-4.125a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zM3 19.235v-.11a6.375 6.375 0 0112.75 0v.109A12.318 12.318 0 019.374 21c-2.331 0-4.512-.645-6.374-1.766z" /></svg>
                     Daftar
-                </button>
+                </a>
             </div>
 
 
@@ -349,7 +360,7 @@
             </form>
 
             <p class="text-center text-[13px] text-slate-500 mt-8">
-                Belum punya akun? <a href="#" class="text-[#2563EB] font-medium hover:underline">Daftar sekarang</a>
+                Belum punya akun? <a href="{{ route('register') }}" class="text-[#2563EB] font-medium hover:underline">Daftar sekarang</a>
             </p>
 
         </div>

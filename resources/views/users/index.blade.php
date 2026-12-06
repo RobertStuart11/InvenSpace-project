@@ -18,7 +18,6 @@
                 <th class="text-left font-medium px-5 py-3">Username</th>
                 <th class="text-left font-medium px-5 py-3">Peran</th>
                 <th class="text-left font-medium px-5 py-3">Kelas / NIP</th>
-                <th class="text-left font-medium px-5 py-3">Status</th>
                 <th class="text-right font-medium px-5 py-3">Aksi</th>
             </tr>
         </thead>
@@ -28,32 +27,28 @@
                     <td class="px-5 py-3">
                         <div class="flex items-center gap-3">
                             <div class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-xs font-semibold text-slate-600">
-                                {{ strtoupper(substr($u->name, 0, 1)) }}
+                                {{ strtoupper(substr($u->nama, 0, 1)) }}
                             </div>
                             <div class="min-w-0">
-                                <div class="font-medium text-slate-800 truncate">{{ $u->name }}</div>
-                                <div class="text-xs text-slate-500 truncate">{{ $u->email }}</div>
+                                <div class="font-medium text-slate-800 truncate">{{ $u->nama }}</div>
                             </div>
                         </div>
                     </td>
                     <td class="px-5 py-3 font-mono text-xs text-slate-600">{{ $u->username }}</td>
                     <td class="px-5 py-3"><x-badge :status="$u->role->nama_role" /></td>
                     <td class="px-5 py-3 text-slate-600">{{ $u->kelas ?? $u->nip ?? '—' }}</td>
-                    <td class="px-5 py-3">
-                        @if($u->status === 'active')
-                            <span class="inline-flex items-center gap-1.5 text-xs text-emerald-700">
-                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Aktif
-                            </span>
-                        @else
-                            <span class="inline-flex items-center gap-1.5 text-xs text-slate-500">
-                                <span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span> Nonaktif
-                            </span>
-                        @endif
-                    </td>
                     <td class="px-5 py-3 text-right">
                         <div class="inline-flex gap-1">
-                            <button class="p-1.5 rounded-md hover:bg-slate-100 text-slate-500"><x-icon name="pencil" class="w-4 h-4" /></button>
-                            <button class="p-1.5 rounded-md hover:bg-rose-50 text-rose-500"><x-icon name="trash" class="w-4 h-4" /></button>
+                            <a href="{{ route('preview.users.edit', $u->id_user) }}" class="p-1.5 rounded-md hover:bg-slate-100 text-slate-500" title="Edit pengguna">
+                                <x-icon name="pencil" class="w-4 h-4" />
+                            </a>
+                            <form method="POST" action="{{ route('preview.users.destroy', $u->id_user) }}" onsubmit="return confirm('Yakin ingin menghapus pengguna ini?');">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="p-1.5 rounded-md hover:bg-rose-50 text-rose-500" title="Hapus pengguna">
+                                    <x-icon name="trash" class="w-4 h-4" />
+                                </button>
+                            </form>
                         </div>
                     </td>
                 </tr>

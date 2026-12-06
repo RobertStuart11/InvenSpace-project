@@ -176,7 +176,7 @@
 <div id="paymentModal" class="fixed inset-0 z-[60] hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 transition-opacity duration-300">
     <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full relative transform transition-transform duration-300 scale-95 overflow-hidden" id="paymentCard">
         <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
-            <h3 class="text-lg font-bold text-slate-900">Selesaikan Pembayaran</h3>
+            <h3 class="text-lg font-bold text-slate-900">Konsultasi Pembayaran</h3>
             <button id="closePaymentModal" class="p-1.5 text-slate-400 hover:text-slate-700 bg-white hover:bg-slate-100 rounded-full border border-slate-200 transition-colors">
                 <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
             </button>
@@ -209,43 +209,32 @@
             </div>
 
             <div class="mb-6">
-                <h4 class="text-xs font-bold text-slate-700 mb-3 uppercase tracking-wider">Pilih Metode Pembayaran</h4>
-                <div class="space-y-2">
-                    <label class="flex items-center justify-between p-3 border border-slate-200 rounded-xl cursor-pointer hover:border-indigo-600 transition-colors has-[:checked]:border-indigo-600 has-[:checked]:bg-indigo-50/30">
-                        <div class="flex items-center gap-3">
-                            <input type="radio" name="payment_method" class="w-4 h-4 text-indigo-600 focus:ring-indigo-500 border-slate-300" checked>
-                            <div>
-                                <div class="text-sm font-medium text-slate-800">Transfer Virtual Account</div>
-                                <div class="text-[10px] text-slate-500">BCA, Mandiri, BNI, BRI</div>
-                            </div>
-                        </div>
-                        <div class="font-bold text-xs text-blue-600 italic">VA</div>
-                    </label>
-                    <label class="flex items-center justify-between p-3 border border-slate-200 rounded-xl cursor-pointer hover:border-indigo-600 transition-colors has-[:checked]:border-indigo-600 has-[:checked]:bg-indigo-50/30">
-                        <div class="flex items-center gap-3">
-                            <input type="radio" name="payment_method" class="w-4 h-4 text-indigo-600 focus:ring-indigo-500 border-slate-300">
-                            <div>
-                                <div class="text-sm font-medium text-slate-800">E-Wallet</div>
-                                <div class="text-[10px] text-slate-500">GoPay, OVO, DANA, ShopeePay</div>
-                            </div>
-                        </div>
-                        <div class="font-bold text-xs text-rose-500 italic">e-Wallet</div>
-                    </label>
-                    <label class="flex items-center justify-between p-3 border border-slate-200 rounded-xl cursor-pointer hover:border-indigo-600 transition-colors has-[:checked]:border-indigo-600 has-[:checked]:bg-indigo-50/30">
-                        <div class="flex items-center gap-3">
-                            <input type="radio" name="payment_method" class="w-4 h-4 text-indigo-600 focus:ring-indigo-500 border-slate-300">
-                            <div>
-                                <div class="text-sm font-medium text-slate-800">QRIS</div>
-                                <div class="text-[10px] text-slate-500">Scan dengan semua aplikasi bank/e-wallet</div>
-                            </div>
-                        </div>
-                        <div class="font-bold text-xs text-slate-800 italic">QR</div>
-                    </label>
+                <h4 class="text-xs font-bold text-slate-700 mb-3 uppercase tracking-wider">Hubungi melalui WhatsApp</h4>
+                <div class="flex flex-col items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4 text-center sm:flex-row sm:text-left">
+                    <canvas
+                        id="whatsapp-payment-qr"
+                        data-phone="6285735806745"
+                        data-plan="Tahunan"
+                        data-total="60.150.000"
+                        width="144"
+                        height="144"
+                        role="img"
+                        aria-label="Kode QR untuk membuka chat WhatsApp"
+                    ></canvas>
+                    <div>
+                        <p class="text-sm font-semibold text-slate-800">Pindai untuk mulai chat</p>
+                        <p class="mt-1 text-xs text-slate-500">QR ini membuka percakapan WhatsApp, bukan QR pembayaran.</p>
+                        <p data-qr-fallback class="mt-2 hidden text-xs text-rose-600">QR gagal dibuat. Gunakan tombol WhatsApp.</p>
+                    </div>
                 </div>
             </div>
-            <button type="button" class="w-full py-3.5 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 transition-colors shadow-lg shadow-indigo-500/30 flex items-center justify-center gap-2">
-                Bayar Sekarang
-            </button>
+            <a
+                data-whatsapp-payment-link
+                href="https://wa.me/6285735806745?text={{ urlencode('Halo, saya ingin berkonsultasi mengenai paket InvenSpace.') }}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex w-full items-center justify-center rounded-xl bg-indigo-600 py-3.5 text-sm font-semibold text-white shadow-lg shadow-indigo-500/30 transition-colors hover:bg-indigo-700"
+            >Chat via WhatsApp</a>
         </div>
     </div>
 </div>
@@ -298,6 +287,9 @@
                 document.getElementById('modalOpsType').innerText = data.type;
                 document.getElementById('modalOpsPrice').innerText = `Rp${data.ops}`;
                 document.getElementById('modalTotal').innerText = `Rp${data.total}`;
+                window.dispatchEvent(new CustomEvent('payment:plan-selected', {
+                    detail: { plan: data.type, total: data.total },
+                }));
 
                 modal.classList.remove('hidden');
                 setTimeout(() => card.classList.remove('scale-95'), 10);

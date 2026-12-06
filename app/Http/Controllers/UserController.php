@@ -6,6 +6,7 @@ use App\Models\Role;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 
 class UserController extends Controller
@@ -104,15 +105,31 @@ class UserController extends Controller
         $user = User::findOrFail($id);
 
         // Cegah admin menghapus dirinya sendiri
-        if ($user->getKey() === Auth::id()) {
+        if ((int) $user->getKey() === (int) Auth::id()) {
             return back()->with('error', 'Anda tidak bisa menghapus akun Anda sendiri!');
         }
 
-        try {
+        $deleted = DB::transaction(function () use ($id) {
+            $user = User::whereKey($id)->lockForUpdate()->firstOrFail();
+
+            if (
+                $user->loans()->exists()
+                || $user->validatedLoans()->exists()
+                || $user->complaints()->exists()
+                || $user->stockMutations()->exists()
+            ) {
+                return false;
+            }
+
             $user->delete();
-            return back()->with('success', 'Pengguna berhasil dihapus!');
-        } catch (\Throwable $e) {
-            return back()->with('error', 'Gagal menghapus! Pengguna ini memiliki riwayat peminjaman atau komplain.');
+
+            return true;
+        });
+
+        if (! $deleted) {
+            return back()->with('error', 'Pengguna tidak dapat dihapus karena sudah memiliki riwayat aktivitas.');
         }
+
+        return back()->with('success', 'Pengguna berhasil dihapus!');
     }
 }

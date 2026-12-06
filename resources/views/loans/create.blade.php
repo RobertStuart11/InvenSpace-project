@@ -9,11 +9,11 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
                 <label class="text-xs font-medium text-slate-600">Tanggal Mulai</label>
-                <input type="date" name="tanggal_ajuan" required class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-200 text-sm">
+                <input type="date" name="tanggal_pinjam" min="{{ today()->toDateString() }}" value="{{ old('tanggal_pinjam') }}" required class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-200 text-sm">
             </div>
             <div>
                 <label class="text-xs font-medium text-slate-600">Tanggal Selesai</label>
-                <input type="date" name="tanggal_kembali_rencana" required class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-200 text-sm">
+                <input type="date" name="tanggal_kembali_rencana" min="{{ today()->toDateString() }}" value="{{ old('tanggal_kembali_rencana') }}" required class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-200 text-sm">
             </div>
         </div>
         <div>
@@ -36,7 +36,7 @@
                     </div>
                     <div class="col-span-4">
                         {{-- Pastikan name-nya array: items[id_barang] --}}
-                        <input type="number" name="items[{{ $item->id_barang }}]" min="0" max="{{ $item->stok_total }}" placeholder="0" value="{{ request('item_id') == $item->id_barang ? 1 : '' }}" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm text-right">
+                        <input type="number" name="items[{{ $item->id_barang }}]" min="0" max="{{ $item->stok_total }}" placeholder="0" value="{{ old('items.' . $item->id_barang, request('item_id') == $item->id_barang ? 1 : '') }}" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm text-right">
                     </div>
                 </div>
             @endforeach

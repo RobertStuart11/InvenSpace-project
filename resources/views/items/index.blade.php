@@ -63,12 +63,12 @@
                                     </form>
                                 @else
                                     {{-- Tombol untuk Siswa --}}
-                                    @if($item->stok_total > 0)
+                                    @if($item->kondisi === 'baik' && $item->stok_tersedia > 0)
                                         <a href="{{ route('preview.loans.create', ['item_id' => $item->id_barang]) }}" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 rounded-md text-xs font-medium transition-colors">
                                             <x-icon name="plus" class="w-3.5 h-3.5" /> Pinjam
                                         </a>
                                     @else
-                                        <span class="text-xs text-slate-400 italic">Stok Habis</span>
+                                        <span class="text-xs text-slate-400 italic">Tidak tersedia</span>
                                     @endif
                                 @endif
                             </div>

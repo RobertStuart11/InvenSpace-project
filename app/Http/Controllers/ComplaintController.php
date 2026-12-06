@@ -3,19 +3,21 @@
 namespace App\Http\Controllers;
 
 use App\Models\Complaint;
+use App\Models\Item;
 use App\Models\Loan;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 
 class ComplaintController extends Controller
 {
     public function index()
     {
-        $complaints = Complaint::with('siswa')->latest()->get();
-
-        if (Auth::user()->isSiswa()) {
-            $complaints = $complaints->where('id_siswa', Auth::id());
-        }
+        $complaints = Complaint::with(['siswa', 'item'])->when(
+            Auth::user()->isSiswa(),
+            fn ($query) => $query->where('id_siswa', Auth::id())
+        )->latest()->get();
 
         return view('complaints.index', compact('complaints'));
     }
@@ -23,7 +25,9 @@ class ComplaintController extends Controller
     public function create()
     {
         $loans = Loan::where('id_siswa', Auth::id())->latest()->get();
-        return view('complaints.create', compact('loans'));
+        $items = Item::orderBy('nama_barang')->get();
+
+        return view('complaints.create', compact('loans', 'items'));
     }
 
     public function store(Request $request)
@@ -32,12 +36,30 @@ class ComplaintController extends Controller
             'judul' => 'required|string|max:255',
             'isi' => 'required|string',
             'prioritas' => 'required|in:rendah,sedang,tinggi',
-            'id_peminjaman' => 'nullable|exists:loans,id_peminjaman',
+            'id_peminjaman' => [
+                'nullable',
+                Rule::exists('loans', 'id_peminjaman')->where('id_siswa', Auth::id()),
+            ],
+            'id_barang' => ['nullable', 'integer', 'exists:items,id_barang'],
         ]);
+
+        if (! empty($validated['id_barang']) && ! empty($validated['id_peminjaman'])) {
+            $itemIsInLoan = Loan::where('id_peminjaman', $validated['id_peminjaman'])
+                ->where('id_siswa', Auth::id())
+                ->whereHas('loanItems', fn ($query) => $query->where('id_barang', $validated['id_barang']))
+                ->exists();
+
+            if (! $itemIsInLoan) {
+                throw ValidationException::withMessages([
+                    'id_barang' => 'Barang yang dipilih tidak termasuk dalam peminjaman tersebut.',
+                ]);
+            }
+        }
 
         Complaint::create([
             'id_siswa' => Auth::id(),
             'id_peminjaman' => !empty($validated['id_peminjaman']) ? $validated['id_peminjaman'] : null,
+            'id_barang' => $validated['id_barang'] ?? null,
             'judul' => $validated['judul'],
             'isi' => $validated['isi'],
             'prioritas' => $validated['prioritas'],

@@ -3,6 +3,12 @@
 @section('title', 'Mutasi Stok')
 @section('subtitle', 'Riwayat barang masuk dan keluar')
 
+@section('actions')
+    <a href="{{ route('preview.stock-mutations.create') }}" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700">
+        <x-icon name="plus" class="w-4 h-4" /> Catat Mutasi
+    </a>
+@endsection
+
 @section('content')
 
 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
@@ -37,8 +43,8 @@
                 <tr class="hover:bg-slate-50">
                     <td class="px-5 py-3 text-xs text-slate-600 whitespace-nowrap">{{ $m->date }}</td>
                     <td class="px-5 py-3">
-                        <div class="font-medium text-slate-800">{{ $m->item }}</div>
-                        <div class="text-xs text-slate-500 font-mono">{{ $m->code }}</div>
+                        <div class="font-medium text-slate-800">{{ $m->item?->nama_barang ?? 'Barang dihapus' }}</div>
+                        <div class="text-xs text-slate-500 font-mono">{{ $m->item?->kode_barang ?? '—' }}</div>
                     </td>
                     <td class="px-5 py-3"><x-badge :status="$m->type" /></td>
                     <td class="px-5 py-3 text-right font-mono {{ $m->type === 'in' ? 'text-emerald-600' : 'text-rose-600' }}">

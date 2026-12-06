@@ -43,6 +43,11 @@ class Item extends Model
         return $this->hasMany(StockMutation::class, 'id_barang', 'id_barang');
     }
 
+    public function complaints(): HasMany
+    {
+        return $this->hasMany(Complaint::class, 'id_barang', 'id_barang');
+    }
+
     /**
      * Total quantity currently reserved or borrowed (loans approved or in progress).
      */

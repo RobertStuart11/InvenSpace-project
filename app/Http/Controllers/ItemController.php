@@ -4,6 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Models\Item;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 
 class ItemController extends Controller
 {
@@ -13,8 +16,9 @@ class ItemController extends Controller
         $items = Item::query();
 
         if ($q !== '') {
-            $items->where('nama_barang', 'like', "%{$q}%")
-                  ->orWhere('kode_barang', 'like', "%{$q}%");
+            $items->where(fn ($query) => $query
+                ->where('nama_barang', 'like', "%{$q}%")
+                ->orWhere('kode_barang', 'like', "%{$q}%"));
         }
 
         $items = $items->paginate(10)->withQueryString();
@@ -28,24 +32,19 @@ class ItemController extends Controller
         return view('items.create', compact('categories'));
     }
 
-        public function store(Request $request)
+    public function store(Request $request)
     {
-
-        // Validasi
         $validated = $request->validate([
-            'kode_barang' => 'required|string|max:255|unique:items,kode_barang',
-            'nama_barang' => 'required|string|max:255',
-            'kategori' => 'required|string',
-            'stok_total' => 'required|integer|min:0',
-            'stok_minimum' => 'required|integer|min:0',
-            'satuan' => 'required|string',
-            'kondisi' => 'required|in:baik,rusak,hilang',
+            'kode_barang' => ['required', 'string', 'max:255', 'unique:items,kode_barang'],
+            'nama_barang' => ['required', 'string', 'max:255'],
+            'kategori' => ['required', 'string', 'max:255'],
+            'stok_total' => 'required|integer|min:0|max:4294967295',
+            'stok_minimum' => 'required|integer|min:0|max:4294967295',
+            'satuan' => ['required', 'string', 'max:20'],
+            'kondisi' => ['required', Rule::in(['baik', 'rusak', 'hilang'])],
         ]);
 
-        // Simpan ke database
-        \App\Models\Item::create($validated);
-
-        // Redirect kembali ke tabel dengan pesan sukses
+        Item::create($validated);
         return redirect()->route('preview.items')->with('success', 'Data barang berhasil ditambahkan!');
     }
 
@@ -61,23 +60,49 @@ class ItemController extends Controller
         $item = Item::findOrFail($id);
 
         $validated = $request->validate([
-            'kode_barang' => 'required|unique:items,kode_barang,'.$id.',id_barang',
-            'nama_barang' => 'required',
-            'kategori' => 'required',
-            'stok_total' => 'required|integer|min:0',
-            'stok_minimum' => 'required|integer|min:0',
-            'satuan' => 'required',
-            'kondisi' => 'required|in:baik,rusak,hilang',
+            'kode_barang' => ['required', 'string', 'max:255', Rule::unique('items', 'kode_barang')->ignore($item->getKey(), 'id_barang')],
+            'nama_barang' => ['required', 'string', 'max:255'],
+            'kategori' => ['required', 'string', 'max:255'],
+            'stok_total' => 'required|integer|min:0|max:4294967295',
+            'stok_minimum' => 'required|integer|min:0|max:4294967295',
+            'satuan' => ['required', 'string', 'max:20'],
+            'kondisi' => ['required', Rule::in(['baik', 'rusak', 'hilang'])],
         ]);
 
-        $item->update($validated);
+        DB::transaction(function () use ($id, $validated) {
+            $item = Item::whereKey($id)->lockForUpdate()->firstOrFail();
+            $jumlahTerpinjam = $item->jumlahTerpinjam();
+
+            if ($validated['stok_total'] < $jumlahTerpinjam) {
+                throw ValidationException::withMessages([
+                    'stok_total' => "Stok tidak boleh kurang dari {$jumlahTerpinjam} unit yang sedang dipinjam atau disetujui.",
+                ]);
+            }
+
+            $item->update($validated);
+        });
 
         return redirect()->route('preview.items')->with('success', 'Data barang berhasil diperbarui!');
     }
 
     public function destroy($id)
     {
-        Item::findOrFail($id)->delete();
+        $deleted = DB::transaction(function () use ($id) {
+            $item = Item::whereKey($id)->lockForUpdate()->firstOrFail();
+
+            if ($item->loanItems()->exists() || $item->stockMutations()->exists() || $item->complaints()->exists()) {
+                return false;
+            }
+
+            $item->delete();
+
+            return true;
+        });
+
+        if (! $deleted) {
+            return back()->with('error', 'Barang tidak dapat dihapus karena sudah memiliki riwayat peminjaman atau mutasi stok.');
+        }
+
         return redirect()->route('preview.items')->with('success', 'Data barang berhasil dihapus!');
     }
 }

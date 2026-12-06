@@ -21,6 +21,7 @@
                 <tr>
                     <th class="text-left font-medium px-5 py-3">Kode</th>
                     <th class="text-left font-medium px-5 py-3">Judul</th>
+                    <th class="text-left font-medium px-5 py-3">Barang Dikomplain</th>
                     <th class="text-left font-medium px-5 py-3">Pelapor</th>
                     <th class="text-left font-medium px-5 py-3">Prioritas</th>
                     <th class="text-left font-medium px-5 py-3">Status</th>
@@ -36,6 +37,14 @@
                         <td class="px-5 py-3">
                             <div class="font-medium text-slate-800">{{ $c->title }}</div>
                             <div class="text-xs text-slate-500 truncate max-w-xs">{{ $c->description }}</div>
+                        </td>
+                        <td class="px-5 py-3">
+                            @if($c->item)
+                                <div class="font-medium text-slate-800">{{ $c->item->nama_barang }}</div>
+                                <div class="text-xs text-slate-500 font-mono">{{ $c->item->kode_barang }}</div>
+                            @else
+                                <span class="text-slate-400">—</span>
+                            @endif
                         </td>
                         <td class="px-5 py-3">
                             <div class="text-slate-800">{{ $c->reporter }}</div>
