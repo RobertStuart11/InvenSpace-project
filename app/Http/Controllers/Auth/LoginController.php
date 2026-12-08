@@ -29,7 +29,7 @@ class LoginController extends Controller
             $role = Auth::user()->role->nama_role;
 
             if ($role === 'admin') {
-                return redirect()->intended('/preview'); // Sementara ke preview dulu
+                return redirect()->intended('/preview'); 
             } elseif ($role === 'guru') {
                 return redirect()->intended('/preview');
             } else {

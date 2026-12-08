@@ -8,8 +8,7 @@ Route::get('/', function () {
     if (Auth::check()) {
         return redirect('/preview');
     }
-    return redirect('/masuk');
-
+    return view('welcome');
 });
 
 Route::post('/daftar', [LoginController::class, 'register'])->name('register');
