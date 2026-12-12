@@ -21,7 +21,7 @@ Project ini mengimplementasikan 7 tabel utama sesuai ERD:
 - **PHP 8.3 atau lebih tinggi** (⚠️ XAMPP resmi untuk Windows saat ini hanya menyediakan sampai PHP 8.2 — lihat catatan di bawah)
 - [Composer](https://getcomposer.org/)
 - MySQL / MariaDB (bisa lewat XAMPP untuk servernya, database-nya saja)
-- Node.js & npm (opsional, hanya jika ingin compile asset front-end)
+- Node.js & npm (dibutuhkan untuk compile asset front-end)
 
 ### Catatan khusus pengguna XAMPP (Windows)
 
@@ -79,11 +79,34 @@ XAMPP untuk Windows saat ini paling tinggi menyediakan PHP 8.2.12, sedangkan pro
    ```
    Ini akan membuat semua tabel dan mengisi 3 data pengguna contoh (admin, guru, siswa) dengan password default `password`.
 
-7. **Jalankan server development**
+7. **Pasang dependency frontend dan compile asset**
+   ```
+   npm install
+   npm run build
+   ```
+
+8. **Jalankan server development**
    ```
    php artisan serve
    ```
    Buka `http://127.0.0.1:8000` di browser.
+
+### Berbagi melalui ngrok
+
+Untuk memastikan CSS dan JavaScript dapat dimuat oleh pengunjung dari perangkat lain, gunakan asset hasil build, bukan Vite development server:
+
+1. Hentikan proses `npm run dev` jika sedang berjalan.
+2. Jalankan `npm run build` dan pastikan file `public/hot` tidak ada.
+3. Jalankan Laravel agar dapat menerima koneksi dari tunnel:
+   ```
+   php artisan serve --host=0.0.0.0 --port=8000
+   ```
+4. Di terminal lain, arahkan ngrok ke port yang sama:
+   ```
+   ngrok http 8000
+   ```
+
+Jangan membuka URL ngrok ketika halaman masih merujuk ke Vite di `localhost:5173`; alamat `localhost` pada browser pengunjung adalah perangkat mereka sendiri.
 
 ## Akun Contoh (dari Seeder)
 

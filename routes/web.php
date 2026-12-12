@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return Auth::check() ? redirect('/preview') : redirect('/masuk');
+    return Auth::check() ? redirect('/preview') : view('welcome');
 });
 
 Route::middleware('guest')->group(function () {
