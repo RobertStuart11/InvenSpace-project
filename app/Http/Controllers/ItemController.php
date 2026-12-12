@@ -34,6 +34,13 @@ class ItemController extends Controller
 
     public function store(Request $request)
     {
+        // 1. BERSIHKAN TITIK DARI INPUT STOK
+        $request->merge([
+            'stok_total' => str_replace('.', '', $request->stok_total),
+            'stok_minimum' => str_replace('.', '', $request->stok_minimum),
+        ]);
+
+        // 2. VALIDASI
         $validated = $request->validate([
             'kode_barang' => ['required', 'string', 'max:255', 'unique:items,kode_barang'],
             'nama_barang' => ['required', 'string', 'max:255'],
@@ -57,10 +64,15 @@ class ItemController extends Controller
 
     public function update(Request $request, $id)
     {
-        $item = Item::findOrFail($id);
+        // 1. BERSIHKAN TITIK DARI INPUT STOK
+        $request->merge([
+            'stok_total' => str_replace('.', '', $request->stok_total),
+            'stok_minimum' => str_replace('.', '', $request->stok_minimum),
+        ]);
 
+        // 2. VALIDASI
         $validated = $request->validate([
-            'kode_barang' => ['required', 'string', 'max:255', Rule::unique('items', 'kode_barang')->ignore($item->getKey(), 'id_barang')],
+            'kode_barang' => ['required', 'string', 'max:255', Rule::unique('items', 'kode_barang')->ignore($id, 'id_barang')],
             'nama_barang' => ['required', 'string', 'max:255'],
             'kategori' => ['required', 'string', 'max:255'],
             'stok_total' => 'required|integer|min:0|max:4294967295',
@@ -69,6 +81,7 @@ class ItemController extends Controller
             'kondisi' => ['required', Rule::in(['baik', 'rusak', 'hilang'])],
         ]);
 
+        // 3. UPDATE DENGAN TRANSAKSI DAN LOCK
         DB::transaction(function () use ($id, $validated) {
             $item = Item::whereKey($id)->lockForUpdate()->firstOrFail();
             $jumlahTerpinjam = $item->jumlahTerpinjam();
@@ -90,6 +103,7 @@ class ItemController extends Controller
         $deleted = DB::transaction(function () use ($id) {
             $item = Item::whereKey($id)->lockForUpdate()->firstOrFail();
 
+            // Cek relasi (pastikan model Item sudah punya relasi complaints())
             if ($item->loanItems()->exists() || $item->stockMutations()->exists() || $item->complaints()->exists()) {
                 return false;
             }

@@ -29,10 +29,11 @@
                        @php
                 $userRole = auth()->user()->role->nama_role;
                 $nav = [
-                    ['route' => 'preview.dashboard',       'label' => 'Dashboard',    'icon' => 'dashboard'],
-                    ['route' => 'preview.items',           'label' => 'Data Barang',  'icon' => 'box'],
-                    ['route' => 'preview.loans',           'label' => 'Peminjaman',   'icon' => 'arrow-right'],
-                    ['route' => 'preview.complaints',      'label' => 'Komplain',     'icon' => 'exclamation'],
+                    ['route' => 'preview.dashboard',       'label' => 'Dashboard',        'icon' => 'dashboard'],
+                    ['route' => 'preview.items',           'label' => 'Data Barang',      'icon' => 'box'],
+                    ['route' => 'preview.loans',           'label' => 'Peminjaman',       'icon' => 'arrow-right'],
+                    ['route' => 'preview.complaints',      'label' => 'Komplain',         'icon' => 'exclamation'],
+                    ['route' => 'preview.restocks',        'label' => 'Jadwal Pengadaan', 'icon' => 'clock'],
                 ];
 
                 // Menu khusus Admin & Guru
@@ -259,7 +260,7 @@
             }, 3000);
         }
     });
-    
+
     function toggleSidebar() {
         document.getElementById('sidebar').classList.toggle('-translate-x-full');
         document.getElementById('overlay').classList.toggle('hidden');
