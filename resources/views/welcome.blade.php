@@ -76,9 +76,9 @@
                 <div class="absolute inset-0 bg-gradient-to-tr from-indigo-200 to-blue-100 rounded-[2.5rem] transform rotate-3 scale-105 -z-10"></div>
 
                 {{-- Gambar 3 Murid SMK --}}
-                <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
-                     alt="Murid SMK Belajar Bersama"
-                     class="rounded-[2.5rem] shadow-2xl object-cover w-full h-[400px] lg:h-[500px] border-4 border-white">
+                    <img src="images/present.png"
+                        alt="Murid SMK Belajar Bersama"
+                        class="rounded-[2.5rem] shadow-2xl object-cover w-full h-[400px] lg:h-[500px] border-4 border-white">
 
                 {{-- Card Notifikasi Melayang --}}
                 <div class="absolute -bottom-6 -left-6 bg-white p-4 rounded-2xl shadow-2xl border border-slate-100 flex items-center gap-4 animate-bounce" style="animation-duration: 3s;">
@@ -141,7 +141,7 @@
                 <div class="rounded-2xl border border-slate-100 bg-slate-50 overflow-hidden aspect-video flex items-center justify-center relative p-2">
 
                     {{-- Gambar Dashboard (Akan muncul jika file public/images/dashboard-mockup.png ada) --}}
-                    <img src="{{ asset('images/dashboard-mockup.png') }}" class="w-full h-full object-contain rounded-xl shadow-sm" alt="Dashboard Preview" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <img src="{{ asset('images/dashboard.png') }}" class="w-full h-full object-contain rounded-xl shadow-sm" alt="Dashboard Preview" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
 
                     {{-- Tampilan cadangan jika gambar belum ada --}}
                     <div class="hidden flex-col items-center text-slate-400">

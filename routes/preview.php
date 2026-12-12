@@ -8,6 +8,7 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\StockMutationController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\RestockOrderController;
+use App\Http\Controllers\ItemRequestController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('auth')->prefix('preview')->name('preview.')->group(function () {
@@ -78,4 +79,12 @@ Route::middleware('auth')->prefix('preview')->name('preview.')->group(function (
     // 8. Profil sendiri
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile');
     Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
+
+        // Request Barang (Guru minta, Admin lihat)
+    Route::get('/requests', [ItemRequestController::class, 'index'])->name('requests');
+    Route::middleware('role:guru')->group(function () {
+        Route::get('/requests/create', [ItemRequestController::class, 'create'])->name('requests.create');
+        Route::post('/requests', [ItemRequestController::class, 'store'])->name('requests.store');
+    });
+    Route::patch('/requests/{id}/status', [ItemRequestController::class, 'updateStatus'])->middleware('role:admin')->name('requests.status');
 });

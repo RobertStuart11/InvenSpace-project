@@ -311,17 +311,13 @@
             <h2 class="text-2xl font-bold text-slate-900">Selamat datang kembali</h2>
             <p class="text-sm text-slate-500 mt-2 mb-6">Masuk ke akun Anda untuk mulai mengelola inventaris.</p>
 
-            {{-- Tab Masuk / Daftar --}}
+                        {{-- Tab Masuk / Daftar --}}
             <div class="bg-slate-50 p-1 rounded-xl flex mb-6">
-                <a href="{{ route('login') }}" aria-current="page" class="flex-1 py-2.5 text-sm font-medium bg-white shadow-sm text-[#2563EB] rounded-lg flex items-center justify-center gap-2 border border-slate-200/50">
+                <button type="button" id="tab-masuk" onclick="switchTab('masuk')" class="flex-1 py-2.5 text-sm font-medium bg-white shadow-sm text-[#2563EB] rounded-lg flex items-center justify-center gap-2 border border-slate-200/50 transition-all">
                     <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15M12 9l-3 3m0 0l3 3m-3-3h12.75" /></svg>
                     Masuk
-<<<<<<< HEAD
-                </a>
-
-=======
                 </button>
->>>>>>> 20b6d5ed8b86c9d96fc1ddd80ad1bb36a9e162a3
+               
             </div>
 
 

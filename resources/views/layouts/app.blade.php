@@ -26,23 +26,31 @@
 
         {{-- Menu Navigasi --}}
         <nav class="flex-1 overflow-y-auto p-3 space-y-1 text-sm">
-                       @php
+            @php
                 $userRole = auth()->user()->role->nama_role;
-                $nav = [
-                    ['route' => 'preview.dashboard',       'label' => 'Dashboard',        'icon' => 'dashboard'],
-                    ['route' => 'preview.items',           'label' => 'Data Barang',      'icon' => 'box'],
-                    ['route' => 'preview.loans',           'label' => 'Peminjaman',       'icon' => 'arrow-right'],
-                    ['route' => 'preview.complaints',      'label' => 'Komplain',         'icon' => 'exclamation'],
-                    ['route' => 'preview.restocks',        'label' => 'Jadwal Pengadaan', 'icon' => 'clock'],
-                ];
 
-                // Menu khusus Admin & Guru
-                if (in_array($userRole, ['admin', 'guru'])) {
-                    $nav[] = ['route' => 'preview.stock-mutations', 'label' => 'Mutasi Stok', 'icon' => 'arrows'];
+                // Hitung request pending untuk notifikasi Admin
+                $pendingRequests = 0;
+                if ($userRole === 'admin') {
+                    $pendingRequests = \App\Models\ItemRequest::where('status', 'pending')->count();
                 }
 
-                // Menu khusus Admin saja
+                $nav = [
+                    ['route' => 'preview.dashboard',       'label' => 'Dashboard',    'icon' => 'dashboard'],
+                    ['route' => 'preview.items',           'label' => 'Data Barang',  'icon' => 'box'],
+                    ['route' => 'preview.loans',           'label' => 'Peminjaman',   'icon' => 'arrow-right'],
+                    ['route' => 'preview.complaints',      'label' => 'Komplain',     'icon' => 'exclamation'],
+                ];
+
+                // Menu Request (Guru & Admin)
+                if (in_array($userRole, ['admin', 'guru'])) {
+                    $nav[] = ['route' => 'preview.requests', 'label' => 'Request Barang', 'icon' => 'clock', 'badge' => $pendingRequests];
+                }
+
+                // Menu Khusus Admin
                 if ($userRole === 'admin') {
+                    $nav[] = ['route' => 'preview.stock-mutations', 'label' => 'Mutasi Stok', 'icon' => 'arrows'];
+                    $nav[] = ['route' => 'preview.restocks', 'label' => 'Pesanan Pengadaan', 'icon' => 'truck'];
                     $nav[] = ['route' => 'preview.users', 'label' => 'Pengguna', 'icon' => 'users'];
                 }
 
@@ -52,10 +60,16 @@
             @foreach($nav as $n)
                 @php $active = $current === $n['route']; @endphp
                 <a href="{{ route($n['route']) }}"
-                   class="flex items-center gap-3 rounded-lg px-3 py-2 transition
+                   class="flex items-center justify-between rounded-lg px-3 py-2 transition
                           {{ $active ? 'bg-indigo-50 text-indigo-700 font-medium' : 'text-slate-600 hover:bg-slate-100' }}">
-                    <x-icon :name="$n['icon']" class="w-5 h-5 {{ $active ? 'text-indigo-600' : 'text-slate-400' }}" />
-                    <span>{{ $n['label'] }}</span>
+                    <div class="flex items-center gap-3">
+                        <x-icon :name="$n['icon']" class="w-5 h-5 {{ $active ? 'text-indigo-600' : 'text-slate-400' }}" />
+                        <span>{{ $n['label'] }}</span>
+                    </div>
+                    {{-- Badge Notifikasi Request --}}
+                    @if(isset($n['badge']) && $n['badge'] > 0)
+                        <span class="bg-rose-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">{{ $n['badge'] }}</span>
+                    @endif
                 </a>
             @endforeach
         </nav>
@@ -140,7 +154,7 @@
         </header>
 
         <main class="flex-1 p-4 sm:p-6 lg:p-8">
-                        {{-- Tampilkan Pesan Error Validasi --}}
+            {{-- Tampilkan Pesan Error Validasi --}}
             @if ($errors->any())
                 <div class="mb-4 rounded-lg bg-rose-50 border border-rose-200 text-rose-800 px-4 py-3 text-sm">
                     <div class="font-bold mb-1">Terdapat kesalahan pada input Anda:</div>
@@ -151,7 +165,8 @@
                     </ul>
                 </div>
             @endif
-                       {{-- Notifikasi Sukses --}}
+
+            {{-- Notifikasi Sukses --}}
             @if(session('success'))
                 <div id="flash-success" class="mb-4 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 px-4 py-3 text-sm transition-opacity duration-500">
                     {{ session('success') }}
@@ -241,7 +256,7 @@
 </div>
 
 <script>
-        // Auto-hide flash messages
+    // Auto-hide flash messages
     document.addEventListener('DOMContentLoaded', () => {
         const flashSuccess = document.getElementById('flash-success');
         const flashError = document.getElementById('flash-error');
