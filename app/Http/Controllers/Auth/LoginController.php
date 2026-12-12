@@ -23,7 +23,20 @@ class LoginController extends Controller
         if (Auth::attempt($credentials, $request->boolean('remember'))) {
             $request->session()->regenerate();
 
+<<<<<<< HEAD
             return redirect()->intended('/preview');
+=======
+            // Redirect berdasarkan role
+            $role = Auth::user()->role->nama_role;
+
+            if ($role === 'admin') {
+                return redirect()->intended('/preview'); 
+            } elseif ($role === 'guru') {
+                return redirect()->intended('/preview');
+            } else {
+                return redirect()->intended('/preview');
+            }
+>>>>>>> 20b6d5ed8b86c9d96fc1ddd80ad1bb36a9e162a3
         }
 
         return back()->withErrors([
