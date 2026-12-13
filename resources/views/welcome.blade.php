@@ -12,13 +12,12 @@
     <nav class="fixed w-full top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-20">
-                {{-- Logo Kiri --}}
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold text-xl shadow-lg shadow-indigo-500/30">
-                        I
+               {{-- Logo Kiri --}}
+                    <div class="flex items-center gap-3">
+                         {{-- Tambahkan class h-10 w-auto object-contain --}}
+                        <img src="{{ asset('images/logoapp.png') }}" alt="logoapp" class="h-10 w-auto object-contain">
+                        <span class="text-2xl font-bold text-slate-900 tracking-tight">InvenSpace</span>
                     </div>
-                    <span class="text-2xl font-bold text-slate-900 tracking-tight">InvenSpace</span>
-                </div>
 
                 {{-- Tombol Kanan Atas --}}
                 <div class="flex items-center gap-4">
@@ -157,12 +156,10 @@
     <footer class="bg-slate-900 py-10 border-t border-slate-800">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
             <div class="flex items-center gap-3">
-                <div class="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center font-bold text-sm">
-                    I
-                </div>
+                
                 <span class="text-xl font-bold text-white tracking-tight">InvenSpace</span>
             </div>
-            <p class="text-sm text-slate-400">© {{ date('Y') }} InvenSpace - Sistem Manajemen Inventaris Sekolah. All rights reserved.</p>
+            <p class="text-sm text-slate-400">© {{ date('Y') }} InvenSpace - Sistem Manajemen Inventaris Sekolah. </p>
         </div>
     </footer>
 
