@@ -9,6 +9,7 @@ use App\Models\StockMutation;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 
 class RestockOrderController extends Controller
 {
@@ -21,35 +22,59 @@ class RestockOrderController extends Controller
     public function create()
     {
         $items = Item::all();
-        return view('restocks.create', compact('items'));
+        $prefillItemId = request()->query('item_id');
+        $prefillQuantity = request()->query('qty');
+
+        $prefillItemId = filter_var($prefillItemId, FILTER_VALIDATE_INT);
+        if ($prefillItemId === false || ! Item::whereKey($prefillItemId)->exists()) {
+            $prefillItemId = null;
+        }
+
+        $prefillQuantity = filter_var($prefillQuantity, FILTER_VALIDATE_INT);
+        if ($prefillQuantity === false || $prefillQuantity < 1) {
+            $prefillQuantity = null;
+        }
+
+        return view('restocks.create', compact('items', 'prefillItemId', 'prefillQuantity'));
     }
 
     public function store(Request $request)
     {
-        $request->validate([
+        $items = $request->input('items');
+        if (is_array($items)) {
+            foreach ($items as $index => $line) {
+                if (is_array($line) && isset($line['jumlah']) && is_scalar($line['jumlah'])) {
+                    $items[$index]['jumlah'] = str_replace('.', '', (string) $line['jumlah']);
+                }
+            }
+
+            $request->merge(['items' => $items]);
+        }
+
+        $validated = $request->validate([
             'sumber_barang' => 'required|string',
             'metode_pengiriman' => 'required|string',
             'tenggat_waktu' => 'required|date',
             'items' => 'required|array|min:1',
             'items.*.id_barang' => 'required|exists:items,id_barang',
-            'items.*.jumlah' => 'required|integer|min:1',
+            'items.*.jumlah' => 'required|integer|min:1|max:2147483647',
         ]);
 
-        DB::transaction(function () use ($request) {
+        DB::transaction(function () use ($validated) {
             // 1. Buat Header Order
             $order = RestockOrder::create([
-                'sumber_barang' => $request->sumber_barang,
-                'metode_pengiriman' => $request->metode_pengiriman,
-                'tenggat_waktu' => $request->tenggat_waktu,
+                'sumber_barang' => $validated['sumber_barang'],
+                'metode_pengiriman' => $validated['metode_pengiriman'],
+                'tenggat_waktu' => $validated['tenggat_waktu'],
                 'status' => 'pending'
             ]);
 
             // 2. Simpan Detail Barang
-            foreach ($request->items as $item) {
+            foreach ($validated['items'] as $item) {
                 RestockOrderItem::create([
                     'id_order' => $order->id_order,
                     'id_barang' => $item['id_barang'],
-                    'jumlah_dipesan' => str_replace('.', '', $item['jumlah'])
+                    'jumlah_dipesan' => $item['jumlah']
                 ]);
             }
         });
@@ -70,12 +95,43 @@ class RestockOrderController extends Controller
             return back()->with('error', 'Gagal! Pesanan ini sudah diproses sebelumnya dan tidak dapat diubah lagi.');
         };
 
-        DB::transaction(function () use ($request, $order) {
+        $received = $request->input('jumlah_diterima');
+        if (is_array($received)) {
+            foreach ($received as $id => $quantity) {
+                if (is_scalar($quantity)) {
+                    $received[$id] = str_replace('.', '', (string) $quantity);
+                }
+            }
+
+            $request->merge(['jumlah_diterima' => $received]);
+        }
+
+        $rules = [];
+        foreach ($order->items as $orderItem) {
+            $rules['jumlah_diterima.'.$orderItem->id_item_order] = [
+                'required',
+                'integer',
+                'min:0',
+                'max:'.$orderItem->jumlah_dipesan,
+            ];
+            $rules['kondisi.'.$orderItem->id_item_order] = 'required|in:baik,rusak';
+        }
+        $validated = $request->validate($rules);
+
+        DB::transaction(function () use ($validated, $order) {
+            $order = RestockOrder::whereKey($order->getKey())->lockForUpdate()->firstOrFail();
+            if ($order->status !== 'pending') {
+                throw ValidationException::withMessages([
+                    'status' => 'Pesanan ini sudah diproses sebelumnya.',
+                ]);
+            }
+
+            $order->load('items');
             $adaKekurangan = false;
 
             foreach ($order->items as $orderItem) {
-                $qtyReceived = (int) str_replace('.', '', $request->input('jumlah_diterima.'.$orderItem->id_item_order, 0));
-                $kondisi = $request->input('kondisi.'.$orderItem->id_item_order, 'baik');
+                $qtyReceived = (int) $validated['jumlah_diterima'][$orderItem->id_item_order];
+                $kondisi = $validated['kondisi'][$orderItem->id_item_order];
 
                 if ($qtyReceived > 0) {
                     // 1. Update detail order

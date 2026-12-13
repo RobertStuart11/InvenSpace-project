@@ -76,15 +76,18 @@ class ItemRequestController extends Controller
         abort_if(auth()->user()->role->nama_role !== 'admin', 403);
 
         $itemRequest = ItemRequest::findOrFail($id);
+        $validated = $request->validate([
+            'status' => 'required|in:pending,disetujui,selesai,ditolak',
+            'alasan_penolakan' => 'required_if:status,ditolak|nullable|string|max:1000',
+        ]);
 
-        if ($request->status === 'ditolak') {
-            $request->validate(['alasan_penolakan' => 'required|string']);
+        if ($validated['status'] === 'ditolak') {
             $itemRequest->update([
                 'status' => 'ditolak',
-                'alasan_penolakan' => $request->alasan_penolakan
+                'alasan_penolakan' => $validated['alasan_penolakan']
             ]);
         } else {
-            $itemRequest->update(['status' => $request->status]);
+            $itemRequest->update(['status' => $validated['status']]);
         }
 
         return back()->with('success', 'Status request berhasil diperbarui!');

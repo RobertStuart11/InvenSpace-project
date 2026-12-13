@@ -33,10 +33,10 @@
                 <select name="items[0][id_barang]" required class="flex-1 px-3 py-2 rounded-lg border border-slate-200 text-sm">
                     <option value="">-- Pilih Barang --</option>
                     @foreach($items as $item)
-                        <option value="{{ $item->id_barang }}">{{ $item->nama_barang }}</option>
+                        <option value="{{ $item->id_barang }}" @selected((string) old('items.0.id_barang', $prefillItemId) === (string) $item->id_barang)>{{ $item->nama_barang }}</option>
                     @endforeach
                 </select>
-                <input type="text" name="items[0][jumlah]" oninput="formatRibuan(this)" required class="w-32 px-3 py-2 rounded-lg border border-slate-200 text-sm" placeholder="Jumlah">
+                <input type="text" name="items[0][jumlah]" oninput="formatRibuan(this)" value="{{ old('items.0.jumlah', $prefillQuantity) }}" required class="w-32 px-3 py-2 rounded-lg border border-slate-200 text-sm" placeholder="Jumlah">
                 <button type="button" onclick="hapusBaris(this)" class="p-2 text-rose-500 hover:bg-rose-50 rounded-lg"><x-icon name="trash" class="w-4 h-4"/></button>
             </div>
         </div>

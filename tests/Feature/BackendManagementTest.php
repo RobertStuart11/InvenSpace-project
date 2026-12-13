@@ -3,8 +3,11 @@
 namespace Tests\Feature;
 
 use App\Models\Item;
+use App\Models\ItemRequest;
 use App\Models\Loan;
 use App\Models\Role;
+use App\Models\RestockOrder;
+use App\Models\RestockOrderItem;
 use App\Models\StockMutation;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -278,6 +281,98 @@ class BackendManagementTest extends TestCase
             'id_peminjaman' => $loan->id_peminjaman,
             'id_barang' => $item->id_barang,
             'jumlah_pinjam' => 2,
+        ]);
+    }
+
+    public function test_restock_order_accepts_formatted_quantities(): void
+    {
+        $admin = $this->makeUser('admin', 'admin');
+        $item = $this->makeItem();
+
+        $this->actingAs($admin)
+            ->post('/preview/restocks', [
+                'sumber_barang' => 'Vendor',
+                'metode_pengiriman' => 'Kurir',
+                'tenggat_waktu' => today()->toDateString(),
+                'items' => [
+                    ['id_barang' => $item->id_barang, 'jumlah' => '1.000'],
+                ],
+            ])
+            ->assertRedirect(route('preview.restocks'));
+
+        $this->assertDatabaseHas('restock_order_items', [
+            'id_barang' => $item->id_barang,
+            'jumlah_dipesan' => 1000,
+        ]);
+    }
+
+    public function test_restock_order_form_prefills_item_request_values(): void
+    {
+        $admin = $this->makeUser('admin', 'admin');
+        $item = $this->makeItem();
+
+        $this->actingAs($admin)
+            ->get("/preview/restocks/create?item_id={$item->id_barang}&qty=12")
+            ->assertOk()
+            ->assertViewHas('prefillItemId', $item->id_barang)
+            ->assertViewHas('prefillQuantity', 12);
+    }
+
+    public function test_restock_order_cannot_receive_more_than_ordered(): void
+    {
+        $admin = $this->makeUser('admin', 'admin');
+        $item = $this->makeItem();
+        $order = RestockOrder::create([
+            'sumber_barang' => 'Vendor',
+            'metode_pengiriman' => 'Kurir',
+            'tenggat_waktu' => today()->toDateString(),
+            'status' => 'pending',
+        ]);
+        $orderItem = RestockOrderItem::create([
+            'id_order' => $order->id_order,
+            'id_barang' => $item->id_barang,
+            'jumlah_dipesan' => 2,
+        ]);
+
+        $this->actingAs($admin)
+            ->post("/preview/restocks/{$order->id_order}/receive", [
+                'jumlah_diterima' => [$orderItem->id_item_order => 3],
+                'kondisi' => [$orderItem->id_item_order => 'baik'],
+            ])
+            ->assertSessionHasErrors("jumlah_diterima.{$orderItem->id_item_order}");
+
+        $this->assertDatabaseHas('items', [
+            'id_barang' => $item->id_barang,
+            'stok_total' => 5,
+        ]);
+        $this->assertDatabaseHas('restock_orders', [
+            'id_order' => $order->id_order,
+            'status' => 'pending',
+        ]);
+    }
+
+    public function test_item_request_rejects_unknown_status_values(): void
+    {
+        $admin = $this->makeUser('admin', 'admin');
+        $teacher = $this->makeUser('guru', 'teacher');
+        $item = $this->makeItem();
+        $itemRequest = ItemRequest::create([
+            'id_user' => $teacher->id_user,
+            'id_barang' => $item->id_barang,
+            'jumlah_diminta' => 1,
+            'catatan' => 'Kebutuhan kelas',
+            'status' => 'pending',
+        ]);
+
+        $this->actingAs($admin)
+            ->patch("/preview/requests/{$itemRequest->id_request}/status", [
+                'status' => 'tidak-valid',
+            ])
+            ->assertSessionHasErrors('status');
+
+        $this->assertDatabaseHas('item_requests', [
+            'id_request' => $itemRequest->id_request,
+            'status' => 'pending',
         ]);
     }
 
