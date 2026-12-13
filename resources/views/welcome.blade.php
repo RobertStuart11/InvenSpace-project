@@ -3,139 +3,165 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#4f46e5">
-    <title>InvenSpace — Inventaris Sekolah Terpadu</title>
+    <title>InvenSpace - Solusi Inventaris Sekolah Modern</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="overflow-x-hidden bg-slate-50 font-sans text-slate-800 antialiased">
-    <header class="sticky top-0 z-30 border-b border-slate-200/80 bg-white/90 backdrop-blur">
-        <nav class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8" aria-label="Navigasi utama">
-            <a href="{{ url('/') }}" class="flex items-center gap-3" aria-label="InvenSpace beranda">
-                <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-600 text-xl font-bold text-white shadow-lg shadow-indigo-500/25">I</span>
-                <span class="text-xl font-bold tracking-tight text-slate-900">InvenSpace</span>
-            </a>
-            <a href="{{ route('login') }}" class="rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-indigo-500/20 transition hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2">
-                Masuk
-            </a>
-        </nav>
-    </header>
+<body class="bg-slate-50 text-slate-800 antialiased font-sans overflow-x-hidden">
 
-    <main>
-        <section class="relative isolate overflow-hidden">
-            <div class="absolute -left-40 -top-32 -z-10 h-96 w-96 rounded-full bg-indigo-200/50 blur-3xl" aria-hidden="true"></div>
-            <div class="mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-2 lg:gap-16 lg:px-8 lg:py-24">
-                <div class="text-center lg:text-left">
-                    <p class="mb-5 inline-flex items-center gap-2 rounded-full border border-indigo-100 bg-indigo-50 px-4 py-2 text-xs font-bold uppercase tracking-wider text-indigo-700">
-                        Sistem Manajemen Inventaris
-                    </p>
-                    <h1 class="text-4xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-5xl lg:text-6xl">
-                        Kelola Inventaris Sekolah
-                        <span class="mt-1 block bg-gradient-to-r from-indigo-600 to-blue-500 bg-clip-text text-transparent">Lebih Cerdas &amp; Terpadu</span>
-                    </h1>
-                    <p class="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg lg:mx-0">
-                        Pantau stok barang, ajukan peminjaman, dan laporkan kerusakan dalam satu platform. Tidak perlu lagi mencatat inventaris secara manual.
-                    </p>
-                    <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row lg:justify-start">
-                        <a href="{{ route('login') }}" class="rounded-xl bg-indigo-600 px-7 py-3.5 text-center text-sm font-semibold text-white shadow-xl shadow-indigo-500/25 transition hover:-translate-y-0.5 hover:bg-indigo-700">
-                            Mulai Gunakan Sekarang
-                        </a>
-                        <a href="#fitur" class="rounded-xl border border-slate-200 bg-white px-7 py-3.5 text-center text-sm font-semibold text-slate-700 transition hover:border-indigo-200 hover:bg-indigo-50">
-                            Pelajari Fitur
-                        </a>
+    {{-- ===== NAVBAR ===== --}}
+    <nav class="fixed w-full top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+               {{-- Logo Kiri --}}
+                    <div class="flex items-center gap-3">
+                         {{-- Tambahkan class h-10 w-auto object-contain --}}
+                        <img src="{{ asset('images/logoapp.png') }}" alt="logoapp" class="h-10 w-auto object-contain">
+                        <span class="text-2xl font-bold text-slate-900 tracking-tight">InvenSpace</span>
                     </div>
-                    <div class="mx-auto mt-10 flex max-w-sm items-center justify-center divide-x divide-slate-200 border-t border-slate-200 pt-6 lg:mx-0 lg:justify-start">
-                        <div class="pr-8 text-left">
-                            <p class="text-2xl font-bold text-slate-900">1.200+</p>
-                            <p class="mt-1 text-xs font-medium text-slate-500">Barang Terdata</p>
-                        </div>
-                        <div class="pl-8 text-left">
-                            <p class="text-2xl font-bold text-slate-900">500+</p>
-                            <p class="mt-1 text-xs font-medium text-slate-500">Siswa &amp; Guru</p>
-                        </div>
-                    </div>
+
+                {{-- Tombol Kanan Atas --}}
+                <div class="flex items-center gap-4">
+                    @auth
+                        <a href="{{ url('/preview') }}" class="px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 transition-colors shadow-lg shadow-indigo-500/30">Buka Dashboard</a>
+                    @else
+                        <a href="{{ route('login') }}" class="px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 transition-colors shadow-lg shadow-indigo-500/30">Masuk</a>
+                    @endauth
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    {{-- ===== HERO SECTION ===== --}}
+    <section class="pt-32 pb-20 lg:pt-40 lg:pb-28 px-4 sm:px-6 lg:px-8 relative">
+        <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-16">
+
+            {{-- Teks Kiri --}}
+            <div class="flex-1 text-center lg:text-left">
+                <div class="inline-block px-4 py-1.5 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold tracking-wide uppercase mb-6 border border-indigo-100">
+                    Sistem Manajemen Inventaris
+                </div>
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-[1.15] mb-6">
+                    Kelola Inventaris Sekolah <br class="hidden lg:block">
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-blue-500">Lebih Cerdas & Terpadu</span>
+                </h1>
+                <p class="text-lg text-slate-600 mb-8 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                    InvenSpace adalah solusi digital untuk memantau stok barang, mengajukan peminjaman, dan melaporkan kerusakan barang di sekolah. Tidak perlu lagi catat manual di buku!
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                    <a href="{{ route('login') }}" class="px-8 py-4 rounded-xl bg-indigo-600 text-white text-base font-semibold hover:bg-indigo-700 transition-all shadow-xl shadow-indigo-500/30 transform hover:-translate-y-1">
+                        Mulai Gunakan Sekarang
+                    </a>
+                    <a href="#fitur" class="px-8 py-4 rounded-xl bg-white text-slate-700 border border-slate-200 text-base font-semibold hover:bg-slate-50 transition-all">
+                        Pelajari Fitur
+                    </a>
                 </div>
 
-                <div class="relative mx-auto w-full max-w-xl">
-                    <div class="absolute -inset-4 -z-10 rotate-2 rounded-[2rem] bg-gradient-to-br from-indigo-200 to-blue-100 sm:-inset-6" aria-hidden="true"></div>
-                    <img
-                        src="{{ asset('images/image.png') }}"
-                        alt="Suasana kegiatan belajar di sekolah"
-                        class="h-72 w-full rounded-3xl border-4 border-white object-cover shadow-2xl sm:h-96 lg:h-[30rem]"
-                        fetchpriority="high"
-                    >
-                    <div class="absolute -bottom-5 left-3 right-3 rounded-2xl border border-slate-100 bg-white p-4 shadow-xl sm:-left-5 sm:right-auto sm:flex sm:items-center sm:gap-3">
-                        <span class="mb-2 flex h-10 w-10 items-center justify-center rounded-full bg-emerald-100 text-lg font-bold text-emerald-700 sm:mb-0" aria-hidden="true">✓</span>
-                        <div>
-                            <p class="text-sm font-bold text-slate-800">Peminjaman lebih mudah</p>
-                            <p class="mt-0.5 text-xs text-slate-500">Ajukan dan pantau status secara online</p>
-                        </div>
+                {{-- Statistik Singkat --}}
+                <div class="mt-12 flex items-center justify-center lg:justify-start gap-8 border-t border-slate-200 pt-8">
+                    <div>
+                        <div class="text-3xl font-bold text-slate-900">1.200+</div>
+                        <div class="text-sm text-slate-500 font-medium mt-1">Barang Terdata</div>
+                    </div>
+                    <div class="w-px h-12 bg-slate-200"></div>
+                    <div>
+                        <div class="text-3xl font-bold text-slate-900">500+</div>
+                        <div class="text-sm text-slate-500 font-medium mt-1">Siswa & Guru</div>
                     </div>
                 </div>
             </div>
-        </section>
 
-        <section id="fitur" class="bg-white py-16 sm:py-20 lg:py-24">
-            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                <div class="mx-auto mb-12 max-w-2xl text-center sm:mb-16">
-                    <p class="text-sm font-bold uppercase tracking-wider text-indigo-600">Fitur InvenSpace</p>
-                    <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">Semua kebutuhan inventaris dalam satu tempat</h2>
-                    <p class="mt-4 text-slate-600">Dirancang untuk membantu Admin, Guru, dan Siswa mengelola inventaris sekolah dengan lebih praktis.</p>
-                </div>
+            {{-- Gambar Kanan (Ilustrasi Murid) --}}
+            <div class="flex-1 relative w-full max-w-lg lg:max-w-none mx-auto">
+                <div class="absolute inset-0 bg-gradient-to-tr from-indigo-200 to-blue-100 rounded-[2.5rem] transform rotate-3 scale-105 -z-10"></div>
 
-                <div class="grid gap-5 md:grid-cols-3">
-                    <article class="rounded-2xl border border-slate-200 bg-slate-50 p-6 transition hover:-translate-y-1 hover:border-indigo-200 hover:shadow-xl sm:p-8">
-                        <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-indigo-100 text-xl font-bold text-indigo-700" aria-hidden="true">▦</span>
-                        <h3 class="mt-5 text-lg font-bold text-slate-900">Data Barang Rapi</h3>
-                        <p class="mt-2 text-sm leading-relaxed text-slate-600">Catat inventaris dan pantau perubahan stok dengan data yang tersusun rapi.</p>
-                    </article>
-                    <article class="rounded-2xl border border-slate-200 bg-slate-50 p-6 transition hover:-translate-y-1 hover:border-blue-200 hover:shadow-xl sm:p-8">
-                        <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-100 text-xl font-bold text-blue-700" aria-hidden="true">↗</span>
-                        <h3 class="mt-5 text-lg font-bold text-slate-900">Pinjam Tanpa Ribet</h3>
-                        <p class="mt-2 text-sm leading-relaxed text-slate-600">Ajukan peminjaman dari perangkat apa pun dan pantau proses persetujuannya.</p>
-                    </article>
-                    <article class="rounded-2xl border border-slate-200 bg-slate-50 p-6 transition hover:-translate-y-1 hover:border-rose-200 hover:shadow-xl sm:p-8">
-                        <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-rose-100 text-xl font-bold text-rose-700" aria-hidden="true">!</span>
-                        <h3 class="mt-5 text-lg font-bold text-slate-900">Lapor Kerusakan</h3>
-                        <p class="mt-2 text-sm leading-relaxed text-slate-600">Laporkan barang rusak atau bermasalah agar dapat segera ditindaklanjuti.</p>
-                    </article>
-                </div>
-            </div>
-        </section>
+                {{-- Gambar 3 Murid SMK --}}
+                    <img src="{{ asset('images/present.png') }}"
+                        alt="Murid SMK Belajar Bersama"
+                        class="rounded-[2.5rem] shadow-2xl object-cover w-full h-[400px] lg:h-[500px] border-4 border-white">
 
-        <section class="bg-slate-50 py-16 sm:py-20">
-            <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-                <div class="overflow-hidden rounded-3xl border border-slate-200 bg-white p-5 shadow-xl sm:p-8">
-                    <div class="mb-6 flex items-center justify-between gap-4">
-                        <div>
-                            <p class="text-sm font-semibold text-indigo-600">Ringkasan inventaris</p>
-                            <h2 class="mt-1 text-xl font-bold text-slate-900 sm:text-2xl">Pantau semuanya dengan mudah</h2>
-                        </div>
-                        <span class="hidden rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700 sm:inline-flex">Dashboard terpadu</span>
+                {{-- Card Notifikasi Melayang --}}
+                <div class="absolute -bottom-6 -left-6 bg-white p-4 rounded-2xl shadow-2xl border border-slate-100 flex items-center gap-4 animate-bounce" style="animation-duration: 3s;">
+                    <div class="w-12 h-12 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
+                        <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                     </div>
-                    <div class="grid gap-4 sm:grid-cols-3">
-                        <div class="rounded-2xl bg-indigo-50 p-5">
-                            <p class="text-sm text-indigo-700">Barang terdata</p>
-                            <p class="mt-3 text-3xl font-bold text-slate-900">1.200+</p>
-                            <div class="mt-5 h-2 rounded-full bg-indigo-100"><div class="h-2 w-3/4 rounded-full bg-indigo-500"></div></div>
-                        </div>
-                        <div class="rounded-2xl bg-blue-50 p-5">
-                            <p class="text-sm text-blue-700">Peminjaman</p>
-                            <p class="mt-3 text-3xl font-bold text-slate-900">Terkelola</p>
-                            <div class="mt-5 h-2 rounded-full bg-blue-100"><div class="h-2 w-2/3 rounded-full bg-blue-500"></div></div>
-                        </div>
-                        <div class="rounded-2xl bg-emerald-50 p-5">
-                            <p class="text-sm text-emerald-700">Laporan</p>
-                            <p class="mt-3 text-3xl font-bold text-slate-900">Terpantau</p>
-                            <div class="mt-5 h-2 rounded-full bg-emerald-100"><div class="h-2 w-4/5 rounded-full bg-emerald-500"></div></div>
-                        </div>
+                    <div>
+                        <div class="text-sm font-bold text-slate-800">Peminjaman Disetujui</div>
+                        <div class="text-xs text-slate-500 font-medium mt-0.5">Proyektor untuk Presentasi</div>
                     </div>
                 </div>
             </div>
-        </section>
-    </main>
 
-    <footer class="bg-slate-950 px-4 py-8 text-center text-sm text-slate-400">
-        <p>&copy; {{ date('Y') }} InvenSpace — Sistem Manajemen Inventaris Sekolah.</p>
+        </div>
+    </section>
+
+    {{-- ===== FITUR SECTION ===== --}}
+    <section id="fitur" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mb-4">Kenapa Harus Pakai InvenSpace?</h2>
+                <p class="text-lg text-slate-600 max-w-2xl mx-auto">Dirancang khusus untuk mempermudah pekerjaan Admin, Guru, dan Siswa di sekolah.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                {{-- Fitur 1 --}}
+                <div class="p-8 rounded-3xl bg-slate-50 border border-slate-100 hover:border-indigo-100 hover:shadow-xl hover:-translate-y-1 transition-all group">
+                    <div class="w-14 h-14 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-7 h-7"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 7.5l-.625 10.632a2.25 2.25 0 01-2.247 2.118H6.622a2.25 2.25 0 01-2.247-2.118L3.75 7.5m8.25 3v6.75m0 0l-3-3m3 3l3-3M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z" /></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Data Barang Rapi</h3>
+                    <p class="text-slate-600 leading-relaxed">Admin tidak perlu pusing lagi mencatat stok. Semua barang masuk dan keluar tercatat otomatis di sistem.</p>
+                </div>
+
+                {{-- Fitur 2 --}}
+                <div class="p-8 rounded-3xl bg-slate-50 border border-slate-100 hover:border-indigo-100 hover:shadow-xl hover:-translate-y-1 transition-all group">
+                    <div class="w-14 h-14 rounded-2xl bg-blue-100 text-blue-600 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-7 h-7"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" /></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Pinjam Tanpa Ribet</h3>
+                    <p class="text-slate-600 leading-relaxed">Siswa bisa langsung ajukan pinjaman barang dari HP. Guru tinggal klik "Setujui" atau "Tolak".</p>
+                </div>
+
+                {{-- Fitur 3 --}}
+                <div class="p-8 rounded-3xl bg-slate-50 border border-slate-100 hover:border-indigo-100 hover:shadow-xl hover:-translate-y-1 transition-all group">
+                    <div class="w-14 h-14 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-7 h-7"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" /></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Lapor Kerusakan</h3>
+                    <p class="text-slate-600 leading-relaxed">Kalau ada barang rusak atau hilang, siswa bisa langsung komplain lewat sistem tanpa harus nyari guru.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {{-- ===== MOCKUP DASHBOARD ===== --}}
+    <section class="pb-24 bg-white">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mx-auto rounded-3xl border border-slate-200 bg-white/50 p-2 shadow-2xl backdrop-blur-sm">
+                <div class="rounded-2xl border border-slate-100 bg-slate-50 overflow-hidden aspect-video flex items-center justify-center relative p-2">
+
+                    {{-- Gambar Dashboard (Akan muncul jika file public/images/dashboard-mockup.png ada) --}}
+                    <img src="{{ asset('images/dashboard.png') }}" class="w-full h-full object-contain rounded-xl shadow-sm" alt="Dashboard Preview" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+
+                    {{-- Tampilan cadangan jika gambar belum ada --}}
+                    <div class="hidden flex-col items-center text-slate-400">
+                        <svg fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-16 h-16 mb-4 opacity-50"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25A2.25 2.25 0 018.25 10.5H6A2.25 2.25 0 013.75 8.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" /></svg>
+                        <span class="text-sm font-medium">Screenshot Dashboard InvenSpace</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {{-- ===== FOOTER ===== --}}
+    <footer class="bg-slate-900 py-10 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-3">
+                
+                <span class="text-xl font-bold text-white tracking-tight">InvenSpace</span>
+            </div>
+            <p class="text-sm text-slate-400">© {{ date('Y') }} InvenSpace - Sistem Manajemen Inventaris Sekolah. </p>
+        </div>
     </footer>
+
 </body>
 </html>

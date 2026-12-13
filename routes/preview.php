@@ -7,6 +7,8 @@ use App\Http\Controllers\LoanController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\StockMutationController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\RestockOrderController;
+use App\Http\Controllers\ItemRequestController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('auth')->prefix('preview')->name('preview.')->group(function () {
@@ -55,7 +57,16 @@ Route::middleware('auth')->prefix('preview')->name('preview.')->group(function (
         Route::post('/stock-mutations',       [StockMutationController::class, 'store'])->name('stock-mutations.store');
     });
 
-    // 6. Pengguna (admin)
+    // 6. Jadwal Pengadaan / Restock (admin & guru)
+    Route::middleware('role:admin,guru')->group(function () {
+        Route::get('/restocks',              [RestockOrderController::class, 'index'])->name('restocks');
+        Route::get('/restocks/create',       [RestockOrderController::class, 'create'])->name('restocks.create');
+        Route::post('/restocks',             [RestockOrderController::class, 'store'])->name('restocks.store');
+        Route::get('/restocks/{id}',         [RestockOrderController::class, 'show'])->name('restocks.show');
+        Route::post('/restocks/{id}/receive',[RestockOrderController::class, 'receive'])->name('restocks.receive');
+    });
+
+    // 7. Pengguna (admin)
     Route::middleware('role:admin')->group(function () {
         Route::get('/users',            [UserController::class, 'index'])->name('users');
         Route::get('/users/create',     [UserController::class, 'create'])->name('users.create');
@@ -65,7 +76,15 @@ Route::middleware('auth')->prefix('preview')->name('preview.')->group(function (
         Route::delete('/users/{id}',    [UserController::class, 'destroy'])->name('users.destroy');
     });
 
-    // 7. Profil sendiri
+    // 8. Profil sendiri
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile');
     Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
+
+        // Request Barang (Guru minta, Admin lihat)
+    Route::get('/requests', [ItemRequestController::class, 'index'])->name('requests');
+    Route::middleware('role:guru')->group(function () {
+        Route::get('/requests/create', [ItemRequestController::class, 'create'])->name('requests.create');
+        Route::post('/requests', [ItemRequestController::class, 'store'])->name('requests.store');
+    });
+    Route::patch('/requests/{id}/status', [ItemRequestController::class, 'updateStatus'])->middleware('role:admin')->name('requests.status');
 });

@@ -91,10 +91,12 @@
                             <div class="col-span-6 text-slate-700">{{ $li->item?->nama_barang }} <span class="text-slate-400">(dipinjam {{ $li->jumlah_pinjam }})</span></div>
                             <input type="hidden" name="laporan[{{ $i }}][id_barang]" value="{{ $li->id_barang }}">
                             <div class="col-span-3">
-                                <input type="number" min="0" max="{{ $li->jumlah_pinjam }}" name="laporan[{{ $i }}][jumlah_rusak]" placeholder="Rusak" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm text-right">
+                                {{-- Ubah tipe menjadi text dan tambahkan oninput --}}
+                                <input type="text" oninput="formatRibuan(this)" name="laporan[{{ $i }}][jumlah_rusak]" placeholder="Rusak" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm text-right">
                             </div>
                             <div class="col-span-3">
-                                <input type="number" min="0" max="{{ $li->jumlah_pinjam }}" name="laporan[{{ $i }}][jumlah_hilang]" placeholder="Hilang" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm text-right">
+                                {{-- Ubah tipe menjadi text dan tambahkan oninput --}}
+                                <input type="text" oninput="formatRibuan(this)" name="laporan[{{ $i }}][jumlah_hilang]" placeholder="Hilang" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm text-right">
                             </div>
                         </div>
                     @endforeach
@@ -110,4 +112,16 @@
         <a href="{{ route('preview.loans') }}" class="px-4 py-2 rounded-lg border border-slate-200 text-sm font-medium text-slate-700 hover:bg-slate-50">Kembali</a>
     </div>
 </div>
+
+{{-- Script untuk format ribuan --}}
+<script>
+    function formatRibuan(input) {
+        let value = input.value.replace(/[^0-9]/g, '');
+        if (value !== '') {
+            input.value = new Intl.NumberFormat('id-ID').format(value);
+        } else {
+            input.value = '';
+        }
+    }
+</script>
 @endsection

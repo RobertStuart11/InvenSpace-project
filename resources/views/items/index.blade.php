@@ -4,10 +4,11 @@
 @section('subtitle', 'Kelola inventaris sekolah')
 
 @section('actions')
-    @if(in_array(auth()->user()->role->nama_role, ['admin', 'guru']))
-        <a href="{{ route('preview.items.create') }}"
+    {{-- Hanya Admin yang bisa menambah pesanan pengadaan --}}
+    @if(auth()->user()->role->nama_role === 'admin')
+        <a href="{{ route('preview.restocks.create') }}"
            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700">
-            <x-icon name="plus" class="w-4 h-4" /> Tambah Barang
+            <x-icon name="plus" class="w-4 h-4" /> Tambah Pesanan
         </a>
     @endif
 @endsection
@@ -47,10 +48,11 @@
                             <span class="text-slate-400">/ {{ $item->min_stock }} {{ $item->unit }}</span>
                         </td>
                         <td class="px-5 py-3"><x-badge :status="$item->condition" /></td>
-                                                <td class="px-5 py-3 text-right">
+
+                        <td class="px-5 py-3 text-right">
                             <div class="inline-flex gap-1 items-center">
-                                @if(in_array(auth()->user()->role->nama_role, ['admin', 'guru']))
-                                    {{-- Tombol untuk Admin & Guru --}}
+                                @if(auth()->user()->role->nama_role === 'admin')
+                                    {{-- Tombol untuk Admin --}}
                                     <a href="{{ route('preview.items.edit', $item->id_barang) }}" class="p-1.5 rounded-md hover:bg-slate-100 text-slate-500" title="Edit">
                                         <x-icon name="pencil" class="w-4 h-4" />
                                     </a>
@@ -61,9 +63,12 @@
                                             <x-icon name="trash" class="w-4 h-4" />
                                         </button>
                                     </form>
+                                @elseif(auth()->user()->role->nama_role === 'guru')
+                                    {{-- Tampilan untuk Guru (Hanya Lihat) --}}
+                                    <span class="text-[11px] font-medium text-slate-400 italic px-2">Hanya Lihat</span>
                                 @else
                                     {{-- Tombol untuk Siswa --}}
-                                    @if($item->kondisi === 'baik' && $item->stok_tersedia > 0)
+                                    @if($item->kondisi === 'baik' && $item->stok_total > 0)
                                         <a href="{{ route('preview.loans.create', ['item_id' => $item->id_barang]) }}" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 rounded-md text-xs font-medium transition-colors">
                                             <x-icon name="plus" class="w-3.5 h-3.5" /> Pinjam
                                         </a>

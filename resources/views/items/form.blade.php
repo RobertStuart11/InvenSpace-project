@@ -23,11 +23,13 @@
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
             <div>
                 <label class="text-xs font-medium text-slate-600">Stok</label>
-                <input type="number" name="stok_total" min="0" value="{{ old('stok_total', $item->stok_total ?? 0) }}" required class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-200 text-sm focus:ring-2 focus:ring-indigo-500/30 outline-none">
+                {{-- Ubah type menjadi text dan tambahkan oninput --}}
+                <input type="text" name="stok_total" oninput="formatRibuan(this)" value="{{ old('stok_total', $item->stok_total ?? 0) }}" required class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-200 text-sm focus:ring-2 focus:ring-indigo-500/30 outline-none">
             </div>
             <div>
                 <label class="text-xs font-medium text-slate-600">Stok Min.</label>
-                <input type="number" name="stok_minimum" min="0" value="{{ old('stok_minimum', $item->stok_minimum ?? 0) }}" required class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-200 text-sm focus:ring-2 focus:ring-indigo-500/30 outline-none">
+                {{-- Ubah type menjadi text dan tambahkan oninput --}}
+                <input type="text" name="stok_minimum" oninput="formatRibuan(this)" value="{{ old('stok_minimum', $item->stok_minimum ?? 0) }}" required class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-200 text-sm focus:ring-2 focus:ring-indigo-500/30 outline-none">
             </div>
             <div>
                 <label class="text-xs font-medium text-slate-600">Satuan</label>
@@ -44,3 +46,18 @@
         </div>
     </div>
 </div>
+
+{{-- Script untuk format ribuan --}}
+<script>
+    function formatRibuan(input) {
+        // 1. Hapus semua karakter selain angka
+        let value = input.value.replace(/[^0-9]/g, '');
+
+        // 2. Format dengan pemisah titik (Indonesian style)
+        if (value !== '') {
+            input.value = new Intl.NumberFormat('id-ID').format(value);
+        } else {
+            input.value = '';
+        }
+    }
+</script>

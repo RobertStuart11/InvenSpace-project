@@ -26,6 +26,12 @@ class StockMutationController extends Controller
 
     public function store(Request $request)
     {
+        // 1. BERSIHKAN TITIK DARI INPUT JUMLAH (Karena form pakai type="text")
+        $request->merge([
+            'jumlah' => str_replace('.', '', $request->jumlah)
+        ]);
+
+        // 2. VALIDASI
         $validated = $request->validate([
             'id_barang' => ['required', 'integer', 'exists:items,id_barang'],
             'tipe' => ['required', Rule::in(['MASUK', 'KELUAR'])],
@@ -33,6 +39,7 @@ class StockMutationController extends Controller
             'keterangan' => ['nullable', 'string', 'max:255'],
         ]);
 
+        // 3. PROSES TRANSAKSI
         DB::transaction(function () use ($request, $validated) {
             $item = Item::whereKey($validated['id_barang'])->lockForUpdate()->firstOrFail();
             $jumlah = (int) $validated['jumlah'];
