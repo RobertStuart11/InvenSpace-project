@@ -1,0 +1,46 @@
+<mxfile host="app.diagrams.net" modified="2026-12-13T14:30:00.000Z" agent="Copilot" version="24.7.17">
+  <diagram id="arsitektur-invenspace" name="Arsitektur Sistem InvenSpace">
+    <mxGraphModel dx="1280" dy="820" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1280" pageHeight="820" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="ARSITEKTUR SISTEM INVENSPACE" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=24;fontStyle=1;fontColor=#17365D;" vertex="1" parent="1">
+          <mxGeometry x="340" y="30" width="600" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="actor" value="PENGGUNA SISTEM&lt;br&gt;&lt;br&gt;Siswa&lt;br&gt;Guru&lt;br&gt;Admin" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF2F8;strokeColor=#5B9BD5;fontSize=16;fontStyle=1;align=center;verticalAlign=middle;spacing=12;" vertex="1" parent="1">
+          <mxGeometry x="35" y="300" width="160" height="170" as="geometry"/>
+        </mxCell>
+        <mxCell id="browser" value="WEB BROWSER&lt;br&gt;&lt;br&gt;Akses aplikasi&lt;br&gt;HTTP / HTTPS" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4F7FA;strokeColor=#7F8C8D;fontSize=15;align=center;verticalAlign=middle;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="260" y="315" width="165" height="140" as="geometry"/>
+        </mxCell>
+        <mxCell id="ui" value="LAPISAN PRESENTASI&lt;br&gt;&lt;br&gt;Halaman web (Blade)&lt;br&gt;Tailwind CSS&lt;br&gt;Aset dibangun dengan Vite" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E2F0D9;strokeColor=#70AD47;fontSize=15;align=center;verticalAlign=middle;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="490" y="300" width="205" height="170" as="geometry"/>
+        </mxCell>
+        <mxCell id="app" value="APLIKASI WEB&lt;br&gt;PHP 8.3 | Laravel 13&lt;br&gt;&lt;br&gt;Routing: web.php, preview.php&lt;br&gt;Middleware: autentikasi &amp;amp; role&lt;br&gt;Controller dan validasi&lt;br&gt;LoanService&lt;br&gt;Model Eloquent" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DDEBF7;strokeColor=#4472C4;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="770" y="255" width="255" height="260" as="geometry"/>
+        </mxCell>
+        <mxCell id="database" value="DATABASE RELASIONAL&lt;br&gt;&lt;br&gt;MySQL (contoh .env)&lt;br&gt;atau SQLite&lt;br&gt;(sesuai konfigurasi)&lt;br&gt;&lt;br&gt;Data pengguna, barang,&lt;br&gt;peminjaman, pengaduan,&lt;br&gt;stok, dan restock" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="285" width="175" height="210" as="geometry"/>
+        </mxCell>
+        <mxCell id="modules" value="MODUL UTAMA&lt;br&gt;&lt;br&gt;Dashboard &amp;amp; profil&lt;br&gt;Manajemen barang &amp;amp; pengguna&lt;br&gt;Peminjaman dan pengembalian&lt;br&gt;Pengaduan&lt;br&gt;Mutasi stok&lt;br&gt;Permintaan barang&lt;br&gt;Pengadaan / restock" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FCE4D6;strokeColor=#ED7D31;fontSize=14;align=left;verticalAlign=middle;spacing=12;" vertex="1" parent="1">
+          <mxGeometry x="760" y="570" width="290" height="190" as="geometry"/>
+        </mxCell>
+        <mxCell id="e1" value="mengakses" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#5B9BD5;fontSize=12;" edge="1" parent="1" source="actor" target="browser">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" value="request / response" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#70AD47;fontSize=12;" edge="1" parent="1" source="browser" target="ui">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" value="form &amp;amp; tampilan" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#70AD47;fontSize=12;" edge="1" parent="1" source="ui" target="app">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e4" value="query / hasil" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=block;startFill=1;endArrow=block;endFill=1;strokeColor=#D6B656;fontSize=12;" edge="1" parent="1" source="app" target="database">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e5" value="fitur dikelola aplikasi" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#ED7D31;fontSize=12;dashed=1;" edge="1" parent="1" source="app" target="modules">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
