@@ -1,0 +1,119 @@
+<mxfile host="app.diagrams.net" modified="2026-12-13T14:40:00.000Z" agent="Copilot" version="24.7.17">
+  <diagram id="erd-invenspace" name="ERD InvenSpace">
+    <mxGraphModel dx="1500" dy="1100" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1500" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="ENTITY RELATIONSHIP DIAGRAM (ERD) - INVENSPACE" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=23;fontStyle=1;fontColor=#17365D;" vertex="1" parent="1">
+          <mxGeometry x="330" y="20" width="840" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend" value="PK = Primary Key  |  FK = Foreign Key  |  * = nullable  |  Relasi: 1 ke banyak" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=13;fontColor=#404040;" vertex="1" parent="1">
+          <mxGeometry x="450" y="60" width="600" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="roles" value="&lt;b&gt;roles&lt;/b&gt;&lt;hr&gt;PK id_role&lt;br&gt;nama_role (unique)&lt;br&gt;created_at&lt;br&gt;updated_at" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DDEBF7;strokeColor=#4472C4;fontSize=13;align=left;verticalAlign=top;spacing=9;" vertex="1" parent="1">
+          <mxGeometry x="35" y="130" width="220" height="140" as="geometry"/>
+        </mxCell>
+        <mxCell id="users" value="&lt;b&gt;users&lt;/b&gt;&lt;hr&gt;PK id_user&lt;br&gt;FK role_id&lt;br&gt;nama&lt;br&gt;username (unique)&lt;br&gt;password&lt;br&gt;kelas *&lt;br&gt;nip *&lt;br&gt;remember_token *&lt;br&gt;created_at&lt;br&gt;updated_at" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DDEBF7;strokeColor=#4472C4;fontSize=13;align=left;verticalAlign=top;spacing=9;" vertex="1" parent="1">
+          <mxGeometry x="340" y="115" width="250" height="280" as="geometry"/>
+        </mxCell>
+        <mxCell id="loans" value="&lt;b&gt;loans&lt;/b&gt;&lt;hr&gt;PK id_peminjaman&lt;br&gt;FK id_siswa&lt;br&gt;FK id_guru_validator *&lt;br&gt;status&lt;br&gt;tujuan *&lt;br&gt;tanggal_ajuan&lt;br&gt;tanggal_pinjam&lt;br&gt;tanggal_kembali_rencana&lt;br&gt;tanggal_kembali_aktual *&lt;br&gt;tanggal_validasi *&lt;br&gt;catatan_validator *&lt;br&gt;created_at&lt;br&gt;updated_at" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E2F0D9;strokeColor=#70AD47;fontSize=12;align=left;verticalAlign=top;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="665" y="115" width="310" height="340" as="geometry"/>
+        </mxCell>
+        <mxCell id="complaints" value="&lt;b&gt;complaints&lt;/b&gt;&lt;hr&gt;PK id_komplain&lt;br&gt;FK id_siswa&lt;br&gt;FK id_peminjaman *&lt;br&gt;FK id_barang *&lt;br&gt;judul&lt;br&gt;isi&lt;br&gt;prioritas&lt;br&gt;status_komplain&lt;br&gt;tanggapan *&lt;br&gt;FK id_penanggap *&lt;br&gt;created_at&lt;br&gt;updated_at" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FCE4D6;strokeColor=#ED7D31;fontSize=12;align=left;verticalAlign=top;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1090" y="115" width="300" height="310" as="geometry"/>
+        </mxCell>
+        <mxCell id="items" value="&lt;b&gt;items&lt;/b&gt;&lt;hr&gt;PK id_barang&lt;br&gt;kode_barang (unique)&lt;br&gt;nama_barang&lt;br&gt;kategori&lt;br&gt;stok_total&lt;br&gt;stok_minimum&lt;br&gt;satuan&lt;br&gt;kondisi&lt;br&gt;created_at&lt;br&gt;updated_at" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=13;align=left;verticalAlign=top;spacing=9;" vertex="1" parent="1">
+          <mxGeometry x="35" y="480" width="255" height="250" as="geometry"/>
+        </mxCell>
+        <mxCell id="loan_items" value="&lt;b&gt;loan_items&lt;/b&gt;&lt;hr&gt;PK id_detail&lt;br&gt;FK id_peminjaman&lt;br&gt;FK id_barang&lt;br&gt;jumlah_pinjam&lt;br&gt;unique (id_peminjaman, id_barang)&lt;br&gt;created_at&lt;br&gt;updated_at" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E2F0D9;strokeColor=#70AD47;fontSize=12;align=left;verticalAlign=top;spacing=9;" vertex="1" parent="1">
+          <mxGeometry x="370" y="520" width="255" height="210" as="geometry"/>
+        </mxCell>
+        <mxCell id="stock_mutations" value="&lt;b&gt;stock_mutations&lt;/b&gt;&lt;hr&gt;PK id_mutasi&lt;br&gt;FK id_barang&lt;br&gt;FK id_user&lt;br&gt;FK id_peminjaman *&lt;br&gt;jumlah&lt;br&gt;tipe&lt;br&gt;keterangan *&lt;br&gt;created_at&lt;br&gt;updated_at" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=12;align=left;verticalAlign=top;spacing=9;" vertex="1" parent="1">
+          <mxGeometry x="700" y="590" width="270" height="245" as="geometry"/>
+        </mxCell>
+        <mxCell id="restock_orders" value="&lt;b&gt;restock_orders&lt;/b&gt;&lt;hr&gt;PK id_order&lt;br&gt;sumber_barang&lt;br&gt;metode_pengiriman&lt;br&gt;tenggat_waktu *&lt;br&gt;status&lt;br&gt;catatan *&lt;br&gt;created_at&lt;br&gt;updated_at" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E4DFEC;strokeColor=#8064A2;fontSize=12;align=left;verticalAlign=top;spacing=9;" vertex="1" parent="1">
+          <mxGeometry x="1050" y="500" width="270" height="220" as="geometry"/>
+        </mxCell>
+        <mxCell id="restock_order_items" value="&lt;b&gt;restock_order_items&lt;/b&gt;&lt;hr&gt;PK id_item_order&lt;br&gt;FK id_order&lt;br&gt;FK id_barang&lt;br&gt;jumlah_dipesan&lt;br&gt;jumlah_diterima *&lt;br&gt;kondisi_diterima *&lt;br&gt;created_at&lt;br&gt;updated_at" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E4DFEC;strokeColor=#8064A2;fontSize=12;align=left;verticalAlign=top;spacing=9;" vertex="1" parent="1">
+          <mxGeometry x="1050" y="800" width="290" height="235" as="geometry"/>
+        </mxCell>
+        <mxCell id="item_requests" value="&lt;b&gt;item_requests&lt;/b&gt;&lt;hr&gt;PK id_request&lt;br&gt;FK id_user&lt;br&gt;FK id_barang *&lt;br&gt;nama_barang_baru *&lt;br&gt;jumlah_diminta&lt;br&gt;catatan *&lt;br&gt;alasan_penolakan *&lt;br&gt;status&lt;br&gt;created_at&lt;br&gt;updated_at" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F4CCCC;strokeColor=#CC0000;fontSize=12;align=left;verticalAlign=top;spacing=9;" vertex="1" parent="1">
+          <mxGeometry x="360" y="850" width="270" height="230" as="geometry"/>
+        </mxCell>
+        <mxCell id="r1" value="role_id" style="edgeStyle=entityRelationEdgeStyle;rounded=0;html=1;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;strokeColor=#4472C4;fontSize=11;" edge="1" parent="1" source="roles" target="users">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r2" value="id_siswa" style="edgeStyle=entityRelationEdgeStyle;rounded=0;html=1;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;strokeColor=#70AD47;fontSize=11;" edge="1" parent="1" source="users" target="loans">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r3" value="id_guru_validator (nullable)" style="edgeStyle=entityRelationEdgeStyle;rounded=0;html=1;startArrow=ERzeroToOne;startFill=0;endArrow=ERmany;endFill=0;strokeColor=#70AD47;fontSize=10;" edge="1" parent="1" source="users" target="loans">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="625" y="100"/>
+              <mxPoint x="625" y="210"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r4" value="id_siswa" style="edgeStyle=entityRelationEdgeStyle;rounded=0;html=1;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;strokeColor=#ED7D31;fontSize=11;" edge="1" parent="1" source="users" target="complaints">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="800" y="480"/>
+              <mxPoint x="1030" y="480"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r5" value="id_penanggap (nullable)" style="edgeStyle=entityRelationEdgeStyle;rounded=0;html=1;startArrow=ERzeroToOne;startFill=0;endArrow=ERmany;endFill=0;strokeColor=#ED7D31;fontSize=10;" edge="1" parent="1" source="users" target="complaints">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="850" y="500"/>
+              <mxPoint x="1060" y="500"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r6" value="id_peminjaman (nullable)" style="edgeStyle=entityRelationEdgeStyle;rounded=0;html=1;startArrow=ERzeroToOne;startFill=0;endArrow=ERmany;endFill=0;strokeColor=#ED7D31;fontSize=10;" edge="1" parent="1" source="loans" target="complaints">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r7" value="id_barang (nullable)" style="edgeStyle=entityRelationEdgeStyle;rounded=0;html=1;startArrow=ERzeroToOne;startFill=0;endArrow=ERmany;endFill=0;strokeColor=#D6B656;fontSize=10;" edge="1" parent="1" source="items" target="complaints">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="310" y="450"/>
+              <mxPoint x="1040" y="450"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r8" value="id_peminjaman" style="edgeStyle=entityRelationEdgeStyle;rounded=0;html=1;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;strokeColor=#70AD47;fontSize=11;" edge="1" parent="1" source="loans" target="loan_items">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r9" value="id_barang" style="edgeStyle=entityRelationEdgeStyle;rounded=0;html=1;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;strokeColor=#D6B656;fontSize=11;" edge="1" parent="1" source="items" target="loan_items">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r10" value="id_barang" style="edgeStyle=entityRelationEdgeStyle;rounded=0;html=1;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;strokeColor=#D6B656;fontSize=11;" edge="1" parent="1" source="items" target="stock_mutations">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r11" value="id_user" style="edgeStyle=entityRelationEdgeStyle;rounded=0;html=1;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;strokeColor=#4472C4;fontSize=11;" edge="1" parent="1" source="users" target="stock_mutations">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r12" value="id_peminjaman (nullable)" style="edgeStyle=entityRelationEdgeStyle;rounded=0;html=1;startArrow=ERzeroToOne;startFill=0;endArrow=ERmany;endFill=0;strokeColor=#70AD47;fontSize=10;" edge="1" parent="1" source="loans" target="stock_mutations">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r13" value="id_user" style="edgeStyle=entityRelationEdgeStyle;rounded=0;html=1;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;strokeColor=#4472C4;fontSize=11;" edge="1" parent="1" source="users" target="item_requests">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r14" value="id_barang" style="edgeStyle=entityRelationEdgeStyle;rounded=0;html=1;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;strokeColor=#D6B656;fontSize=11;" edge="1" parent="1" source="items" target="item_requests">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r15" value="id_order" style="edgeStyle=entityRelationEdgeStyle;rounded=0;html=1;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;strokeColor=#8064A2;fontSize=11;" edge="1" parent="1" source="restock_orders" target="restock_order_items">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r16" value="id_barang" style="edgeStyle=entityRelationEdgeStyle;rounded=0;html=1;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;strokeColor=#D6B656;fontSize=11;" edge="1" parent="1" source="items" target="restock_order_items">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="320" y="760"/>
+              <mxPoint x="1020" y="760"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
